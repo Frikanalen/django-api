@@ -9,6 +9,7 @@ from rest_framework.routers import SimpleRouter
 import agenda.tvanytime.views as tvanytime_views
 import airlog.views as airlog_views
 import api.auth.views as auth_views
+import api.csp_report as csp_report_views
 import api.grant_request.views as grant_request_views
 import api.grants.views as grant_views
 import api.graphics.views as graphic_views
@@ -61,6 +62,7 @@ api_patterns: list[URLPattern | URLResolver] = [
     path("mediamtx/pull/<uuid:stream_id>", mediamtx_views.pull_url, name="api-mediamtx-pull"),
     path("playout/events", playout_views.events, name="api-playout-events"),
     path("csrf", CsrfView.as_view(), name="api-csrf-detail"),
+    path("csp-report", csp_report_views.report, name="api-csp-report"),
     # Auth
     path("user/register", auth_views.UserCreate.as_view(), name="api-user-create"),
     path("user/login", auth_views.UserLogin.as_view(), name="api-user-login"),
