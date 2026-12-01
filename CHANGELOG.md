@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.16.0](https://github.com/Frikanalen/django-api/compare/v3.15.0...v3.16.0) (2026-12-01)
+
+
+### Features
+
+* **api:** collect CSP violation reports at /api/csp-report ([#205](https://github.com/Frikanalen/django-api/issues/205)) ([6784cc6](https://github.com/Frikanalen/django-api/commit/6784cc62de807dc39df7673212027cb518e9652a))
+
 ## [3.15.0](https://github.com/Frikanalen/django-api/compare/v3.14.1...v3.15.0) (2026-11-27)
 
 
