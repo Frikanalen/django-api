@@ -1,5 +1,16 @@
 # Changelog
 
+## [4.0.0](https://github.com/Frikanalen/django-api/compare/v3.16.0...v4.0.0) (2026-12-01)
+
+
+### ⚠ BREAKING CHANGES
+
+* GET /api/videos/<id>/upload_token and POST /api/videos/<id>/upload_token/verify are removed. Ingest older than 1.6.0 cannot authorize uploads against this release.
+
+### Features
+
+* drop Video.upload_token and the upload_token endpoints ([#204](https://github.com/Frikanalen/django-api/issues/204)) ([0301a07](https://github.com/Frikanalen/django-api/commit/0301a0717c6f17a1a3d24b27766157837665ab15))
+
 ## [3.16.0](https://github.com/Frikanalen/django-api/compare/v3.15.0...v3.16.0) (2026-12-01)
 
 
