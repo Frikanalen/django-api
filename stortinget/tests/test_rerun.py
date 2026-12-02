@@ -56,6 +56,7 @@ def test_records_and_books_the_rerun(keeper) -> None:
     video = booking.grant.items.get().video
     assert video.name == "Democracy Now! 19. november 2026 (opptak)"
     assert not hasattr(video, "live_transmission")
+    assert not video.publish_on_web  # for the rerun, not the archive or the jukebox
     request = RecordingRequest.objects.get()
     assert (request.video, request.starttime, request.endtime) == (
         video,
@@ -211,24 +212,28 @@ def test_switches_even_when_the_jukebox_filled_after_the_recording(with_master, 
     assert _playing(booking) == [fetch.video_id]  # no 10-minute clip fits what is left
 
 
-def test_the_keepers_videos_go_once_used(with_master) -> None:
-    from fk.models import Video
+def test_the_aired_master_is_kept_unpublished(with_master) -> None:
+    from fk.models import Scheduleitem, Video
 
     with_master.tick(None, oslo(19, 6))
+    booking = KeeperBooking.objects.get(kind=Kind.DEMOCRACY_NOW_RERUN)
     recording = RecordingRequest.objects.get(record=True)
     fetch = RecordingRequest.objects.get(record=False)
     _arrived(recording)
     _arrived(fetch)
     with_master.tick(None, oslo(19, 16))
-    # Replaced by the master: the recording is deleted at once.
+    # Replaced by the master before it aired: the recording is deleted at once.
     assert not Video.objects.filter(pk=recording.video_id).exists()
-    assert Video.objects.filter(pk=fetch.video_id).exists()
 
-    with_master.tick(None, oslo(19, 21, 2))  # just after the rerun
-    assert Video.objects.filter(pk=fetch.video_id).exists()
-    with_master.tick(None, oslo(19, 21, 5))
-    assert not Video.objects.filter(pk=fetch.video_id).exists()
-    assert not RecordingRequest.objects.exists()
+    with_master.tick(None, oslo(19, 23))  # well after the rerun
+    # What aired stays on the schedule's history, out of the public's sight.
+    master = Video.objects.get(pk=fetch.video_id)
+    assert not master.publish_on_web
+    assert not Video.objects.public().filter(pk=master.pk).exists()
+    assert RecordingRequest.objects.filter(pk=fetch.pk).exists()
+    assert list(
+        Scheduleitem.objects.filter(grant=booking.grant).values_list("video_id", flat=True)
+    ) == [master.pk]
 
 
 def test_the_master_goes_in_when_the_recording_is_gone(with_master, station) -> None:
