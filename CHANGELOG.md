@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.0.1](https://github.com/Frikanalen/django-api/compare/v4.0.0...v4.0.1) (2026-12-02)
+
+
+### Bug Fixes
+
+* **stortinget:** keep Democracy Now! rerun videos, unpublished ([#208](https://github.com/Frikanalen/django-api/issues/208)) ([fc4b635](https://github.com/Frikanalen/django-api/commit/fc4b6356e27b4b0511db92e93e058e891dfe7dbd))
+
 ## [4.0.0](https://github.com/Frikanalen/django-api/compare/v3.16.0...v4.0.0) (2026-12-01)
 
 
