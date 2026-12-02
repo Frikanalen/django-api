@@ -35,7 +35,9 @@ sitting that runs on takes the hour, and gives it back as above.
 And Democracy Now! is recorded every weekday, 14:00-15:00, and rerun from
 the recording at 20:00-21:00, whether or not it aired live: the keeper
 books the evening slot in the morning, if it is free, together with a
-recording request (see :mod:`recordings`).
+recording request (see :mod:`recordings`). The rerun's videos are kept
+after it airs, so the schedule still shows what aired, but unpublished:
+the jukebox and the archive leave them alone.
 """
 
 from __future__ import annotations
@@ -93,8 +95,6 @@ SHORTEST_FILL = datetime.timedelta(minutes=5)
 FILL_JUKEBOX = "Etter Stortinget"
 # No clips or test pictures in the keeper's jukebox: nothing shorter.
 JUKEBOX_SHORTEST = datetime.timedelta(minutes=2)
-# How long after a rerun ends the videos it was made of are deleted.
-CLEAN_UP_AFTER = datetime.timedelta(minutes=5)
 # The jukebox theme that fills the rest of the rerun's hour.
 RERUN_JUKEBOX = "Etter Democracy Now!"
 # Playout can leave black if an item changes just before it starts or ends.
@@ -238,7 +238,6 @@ class Keeper:
         self._democracy_now_rerun(now)
         self._democracy_now_master(now)
         self._fill_after_sittings(now)
-        self._clean_up_reruns(now)
         if snapshot is not None:
             self._book_ahead(snapshot, now)
         today = now.astimezone(OSLO).date()
@@ -458,6 +457,9 @@ class Keeper:
             self._rerun_skipped.add(today)
 
     def _democracy_now_video(self, organization, name: str) -> Video:
+        # Unpublished: it is for that evening's rerun, not for the archive
+        # or the jukebox, which pick only published videos. It is kept
+        # after it airs, so the schedule's history still shows what aired.
         video = Video.objects.create(
             name=name,
             organization=organization,
@@ -465,6 +467,7 @@ class Keeper:
             duration=self.config.democracy_now_length,
             ref_url="https://www.democracynow.org/",
             spoken_language="en",
+            publish_on_web=False,
         )
         earlier = (
             Video.objects.filter(keeper_kind_filter(Kind.DEMOCRACY_NOW)).order_by("-pk").first()
@@ -472,26 +475,6 @@ class Keeper:
         if earlier is not None:
             video.categories.set(earlier.categories.all())
         return video
-
-    def _clean_up_reruns(self, now: datetime.datetime) -> None:
-        """Delete the videos a Democracy Now! rerun was made of once it has
-        aired: they were for that evening, not for the jukebox."""
-        if not self.config.democracy_now_source_id or self.config.dry_run:
-            return
-        aired = KeeperBooking.objects.filter(
-            kind=Kind.DEMOCRACY_NOW_RERUN, grant__endtime__lte=now - CLEAN_UP_AFTER
-        ).values_list("day", flat=True)
-        starts = [_at(day, self.config.democracy_now_start) for day in aired]
-        for request in RecordingRequest.objects.filter(
-            source_id=self.config.democracy_now_source_id,
-            starttime__in=starts,
-            state__in=(
-                RecordingRequest.State.ARCHIVED,
-                RecordingRequest.State.FAILED,
-                RecordingRequest.State.CANCELLED,
-            ),
-        ).select_related("video"):
-            self._delete(request.video, now)
 
     def _delete(self, video: Video, now: datetime.datetime) -> None:
         try:
