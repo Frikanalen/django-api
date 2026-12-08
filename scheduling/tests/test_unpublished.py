@@ -14,7 +14,7 @@ from .test_services import OPEN_WEEK, items, schedule
 pytestmark = pytest.mark.django_db
 State = AirtimeGrant.State
 MINUTE = timedelta(minutes=1)
-# Within the day before air, when the nightly refill leaves a compiled grant alone.
+# Long past the deadline, when the nightly refill leaves a compiled grant alone.
 SAME_DAY = OPEN_WEEK - timedelta(hours=2)
 
 
