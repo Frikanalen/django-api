@@ -267,7 +267,7 @@ def test_a_new_upload_airs_about_twice_a_week(organization, make_video) -> None:
     assert all(b - a >= 3 for a, b in itertools.pairwise(airs))
     for week_start in range(12 - 6):
         assert sum(week_start <= d < week_start + 7 for d in airs) >= 2, airs
-    assert max(airs) <= 12  # 14 days after upload it is archive material again
+    assert max(airs) <= 12
 
 
 def test_a_new_upload_that_just_aired_waits(organization, make_video) -> None:
@@ -281,8 +281,8 @@ def test_a_new_upload_that_just_aired_waits(organization, make_video) -> None:
     assert ids(picks) != [new.pk] and len(picks) == 1 and picks[0] in others
 
 
-def test_an_upload_older_than_two_weeks_gets_no_quota(organization, make_video) -> None:
-    old_new = make_video(5, uploaded_time=NOW - timedelta(days=20))
+def test_an_upload_older_than_three_weeks_gets_no_quota(organization, make_video) -> None:
+    old_new = make_video(5, uploaded_time=NOW - timedelta(days=22))
     for n in range(300):
         make_video(5, uploaded_time=NOW - timedelta(days=2000 + n))
 

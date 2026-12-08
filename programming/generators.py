@@ -177,8 +177,11 @@ def weighted(pool, window, context, now) -> Selector:
 # New material: a video uploaded in the last NEW_FOR airs about twice a
 # week. The weighted draw alone cannot promise that, so the jukebox
 # first hands out any new video that has not aired within REPEAT_GAP of
-# the window, and only then draws from the older material.
-NEW_FOR = timedelta(days=14)
+# the window, and only then draws from the older material. Jukebox picks
+# are final at the weekly deadline, 7-13 days before air, so an upload
+# first reaches windows a week or two after it lands: NEW_FOR leaves it
+# about two weeks of quota after that.
+NEW_FOR = timedelta(days=21)
 REPEAT_GAP = timedelta(days=3)
 
 

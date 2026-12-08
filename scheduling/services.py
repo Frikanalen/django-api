@@ -592,8 +592,8 @@ def set_slot_recipe(
     """The owner (or staff) chooses how a slot programs itself.
 
     The grants the slot already issued follow, as long as they still fill
-    themselves and are not past the point where automatic grants stop
-    changing; hand-made lists are left alone.
+    themselves and have not reached their deadline; hand-made lists are
+    left alone.
     """
     now = now or timezone.now()
     owner = slot.organization
@@ -607,10 +607,7 @@ def set_slot_recipe(
         following = list(
             slot.grants.filter(recipe__isnull=False)
             .exclude(recipe=recipe)
-            .filter(
-                Q(state=State.OPEN)
-                | Q(state__in=(State.LOCKED, State.COMPILED), starttime__gt=now + REFRESH_UNTIL)
-            )
+            .filter(still_filling(now))
             .filter(starttime__gt=now)
             .order_by("starttime")
         )
@@ -618,8 +615,7 @@ def set_slot_recipe(
         for grant in following:
             grant.recipe = recipe
             grant.save(update_fields=["recipe", "updated_at"])
-            if _fill(grant, context, now) and grant.state == State.COMPILED:
-                compile_grant(grant, now)
+            _fill(grant, context, now)
     return slot
 
 
@@ -927,31 +923,32 @@ def issue_grants(now: datetime) -> list[AirtimeGrant]:
     return issued
 
 
-# How long before air an automatic grant that is already locked or
-# compiled stops picking up changes: the published schedule is firm for
-# the coming day.
-REFRESH_UNTIL = timedelta(hours=24)
+def still_filling(now: datetime) -> Q:
+    """The grants whose recipe still chooses what they play: open ones
+    that have not reached their deadline. Past it the week is published
+    and its automatic picks are final, like everything else members
+    chose. A non-exempt grant whose deadline has just passed counts too:
+    the nightly run fills it one last time just before locking it.
+
+    Only a video that can no longer air (withdrawn, deleted) changes a
+    list after the deadline: see :func:`recompile_for_video`."""
+    return Q(state=State.OPEN) & (Q(lock_exempt=False) | Q(locks_at__gt=now))
 
 
 def fill_grants(now: datetime) -> None:
-    """Refill every grant that has a recipe, oldest first, with one
-    shared context: open ones, and locked or compiled ones still more
-    than REFRESH_UNTIL from air. Items change only when the answer did;
-    a compiled grant whose answer changed is recompiled."""
+    """Refill every grant that is still filling (see :func:`still_filling`),
+    oldest first, with one shared context. Items change only when the
+    answer did."""
     grants = list(
         AirtimeGrant.objects.filter(recipe__isnull=False)
-        .filter(
-            Q(state=State.OPEN)
-            | Q(state__in=(State.LOCKED, State.COMPILED), starttime__gt=now + REFRESH_UNTIL)
-        )
+        .filter(still_filling(now))
         .select_related("recipe")
         .order_by("starttime")
     )
     context = _context_for(grants, now)
     for grant in grants:
         with transaction.atomic():
-            if _fill(grant, context, now) and grant.state == State.COMPILED:
-                compile_grant(grant, now)
+            _fill(grant, context, now)
 
 
 def lock_grants(now: datetime) -> None:
