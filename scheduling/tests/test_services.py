@@ -692,31 +692,51 @@ def test_make_automatic_unpins(weekly_slot, make_video, editor) -> None:
     assert not open_.items.filter(pinned=True).exists()
 
 
-# -- Staying fresh after the deadline ----------------------------------------
+# -- Final at the deadline ----------------------------------------------------
 
 
-def test_a_compiled_automatic_grant_picks_up_a_late_upload(weekly_slot, make_video) -> None:
+def test_a_late_upload_waits_for_the_next_open_week(weekly_slot, make_video) -> None:
     make_video(25)
     services.run_nightly(NOW)
     next_week = AirtimeGrant.objects.get(starttime=NEXT_WEEK)
+    open_week = AirtimeGrant.objects.get(starttime=OPEN_WEEK)
     assert next_week.state == State.COMPILED
+    before = schedule(next_week)
 
     late = make_video(25)
     services.run_nightly(NOW + timedelta(days=1))
 
-    assert schedule(next_week)[0][0] == late.pk
+    assert schedule(next_week) == before
+    assert items(open_week)[0] == late.pk
 
 
-def test_a_grant_within_a_day_of_air_is_left_alone(weekly_slot, make_video) -> None:
+def test_the_last_fill_comes_just_before_the_lock(weekly_slot, make_video) -> None:
     make_video(25)
     services.run_nightly(NOW)
-    this_week = AirtimeGrant.objects.get(starttime=THIS_WEEK)
-    before = schedule(this_week)
+    open_week = AirtimeGrant.objects.get(starttime=OPEN_WEEK)
+    late = make_video(25)
+
+    services.run_nightly(open_week.locks_at + timedelta(minutes=5))
+
+    open_week.refresh_from_db()
+    assert open_week.state == State.COMPILED
+    assert schedule(open_week)[0][0] == late.pk
+
+
+def test_a_lock_exempt_grant_past_its_deadline_is_not_refilled(weekly_slot, make_video) -> None:
+    make_video(25)
+    services.run_nightly(NOW)
+    open_week = AirtimeGrant.objects.get(starttime=OPEN_WEEK)
+    open_week.lock_exempt = True
+    open_week.save()
+    deadline = open_week.locks_at
+    services.run_nightly(deadline + timedelta(minutes=5))
+    before = items(open_week)
 
     make_video(25)
-    services.run_nightly(THIS_WEEK - timedelta(hours=12))
+    services.run_nightly(deadline + timedelta(days=1))
 
-    assert schedule(this_week) == before
+    assert items(open_week) == before
 
 
 def test_a_hand_made_compiled_grant_is_never_refilled(weekly_slot, make_video) -> None:
@@ -744,21 +764,17 @@ def test_a_slot_pointed_at_a_series_leads_with_its_newest_unaired_episode(
     first, second = make_video(29, series=series), make_video(29, series=series)
     make_video(29)
     services.run_nightly(NOW)
+    grants = AirtimeGrant.objects.filter(origin_slot=weekly_slot).order_by("starttime")
+    final = {g.pk: items(g) for g in grants.filter(state=State.COMPILED)}
 
     services.set_slot_recipe(weekly_slot, series_recipe(series), user=editor, now=NOW)
 
     weekly_slot.refresh_from_db()
     assert series_of(weekly_slot.recipe) == series
-    grants = AirtimeGrant.objects.filter(origin_slot=weekly_slot).order_by("starttime")
-    # The first week leads with the newest episode; once both have been
-    # on, they rotate least aired first, the older one breaking the tie.
-    assert [items(g) for g in grants] == [
-        [second.pk, first.pk],
-        [first.pk, second.pk],
-        [first.pk, second.pk],
-    ]
-    compiled = grants.filter(state=State.COMPILED)[0]
-    assert [row[0] for row in schedule(compiled)] == items(compiled)
+    # Weeks past their deadline are final; only the open week follows the
+    # series (which episode leads depends on what the final weeks air).
+    assert {pk: items(AirtimeGrant.objects.get(pk=pk)) for pk in final} == final
+    assert sorted(items(grants.get(starttime=OPEN_WEEK))) == sorted([first.pk, second.pk])
 
 
 def test_only_the_owner_points_a_slot_and_only_at_its_own_series(
