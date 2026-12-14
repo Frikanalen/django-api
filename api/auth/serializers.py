@@ -30,6 +30,14 @@ class NewUserSerializer(serializers.ModelSerializer):
     first_name = serializers.CharField()
     last_name = serializers.CharField()
 
+    def validate_email(self, value):
+        # Before the unique check runs, which compares the exact string;
+        # User.save() would lower-case it anyway.
+        email = User.objects.normalize_email(value)
+        if User.objects.filter(email=email).exists():
+            raise serializers.ValidationError("user with this email address already exists.")
+        return email
+
     def validate(self, attrs):
         candidate = User(
             email=attrs.get("email", ""),

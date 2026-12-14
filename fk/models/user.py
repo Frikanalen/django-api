@@ -1,5 +1,6 @@
 from django.contrib.auth.base_user import AbstractBaseUser, BaseUserManager
 from django.db import models
+from django.db.models.functions import Lower
 from django.utils import timezone
 from django.utils.translation import gettext as _
 from phonenumber_field.modelfields import PhoneNumberField
@@ -7,6 +8,21 @@ from phonenumber_field.modelfields import PhoneNumberField
 
 class UserManager(BaseUserManager):
     use_in_migrations = True
+
+    @classmethod
+    def normalize_email(cls, email):
+        """The whole address in lower case, so that one mailbox is one account.
+
+        Django's own version lower-cases only the domain, because the local
+        part is case-sensitive in theory; no mail server we deal with treats
+        it so, and people type their address in whatever case they like.
+        """
+        return (email or "").strip().lower()
+
+    def get_by_natural_key(self, username):
+        # Login, obtain-token and admin login all come through here
+        # (ModelBackend), so "Ola@Example.no" finds ola@example.no.
+        return self.get(**{self.model.USERNAME_FIELD: self.normalize_email(username)})
 
     def create_user(self, email, date_of_birth=None, password=None):
         """
@@ -75,6 +91,24 @@ class User(AbstractBaseUser):
     objects = UserManager()
 
     USERNAME_FIELD = "email"
+
+    class Meta:
+        constraints = [
+            # Addresses are stored in lower case (save() below), so this is
+            # what the plain unique index already enforces; it also holds
+            # for writes that bypass save(), such as QuerySet.update().
+            models.UniqueConstraint(Lower("email"), name="fk_user_email_ci_unique"),
+        ]
+
+    @classmethod
+    def normalize_username(cls, username):
+        # Called from AbstractBaseUser.clean(), i.e. before ModelForm (admin)
+        # uniqueness checks, which would otherwise compare the raw input.
+        return UserManager.normalize_email(super().normalize_username(username))
+
+    def save(self, *args, **kwargs):
+        self.email = UserManager.normalize_email(self.email)
+        super().save(*args, **kwargs)
 
     def __str__(self):
         return self.email
