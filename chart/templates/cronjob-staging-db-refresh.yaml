@@ -96,8 +96,12 @@ spec:
                   {
                     echo "DROP OWNED BY \"$PGUSER\";"
                     pg_restore -L /work/toc --no-owner --no-acl -f - /work/dump.pgdump
-                    # Put staging's logins back, and retire prod's.
+                    # Put staging's logins back, and retire prod's. pg_restore's
+                    # script empties search_path (set_config('search_path', '',
+                    # false)), and this runs in the same session, so put it back
+                    # or none of the tables below are found.
                     cat <<'SQL'
+                  SET search_path = public;
                   UPDATE fk_streamcredential SET revoked_at = now()
                     WHERE source_id IS NULL AND revoked_at IS NULL;
                   INSERT INTO fk_streamcredential (label, key_id, action, secret_hash, created_at, expires_at)
