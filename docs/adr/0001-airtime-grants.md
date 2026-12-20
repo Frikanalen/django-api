@@ -223,16 +223,16 @@ What a kind needs lives in a table of its own, with real columns and foreign key
 - **A member's slot airs the member's own content.** Only grants the station gives itself are jukebox; leftover time in a member's grant is never filled with jukebox videos.
 - **Pinned items.** Items the owner chooses are pinned at the head of the list, and the recipe fills the time they leave. Saving a list without asking for automatic filling makes the grant hand-made and clears its recipe; `POST /grants/{id}/automatic` unpins everything and lets the recipe program the whole window.
 - **Recipes pick only imported videos**, with a file and a positive length. A placeholder without a file is something the owner pins by hand.
-- **Recipes pick only published videos** (`publish_on_web`), through `Video.objects.airable()`. An unpublished video airs only where someone lists it by hand. One unpublished after a recipe picked it leaves that list straight away, even inside the day before air: a grant yet to start is refilled, one on air closes up behind what has started, and compiling never lays out such a pick.
+- **Recipes pick only published videos** (`publish_on_web`), through `Video.objects.airable()`. An unpublished video airs only where someone lists it by hand. One unpublished after a recipe picked it leaves that list straight away, even after the deadline: a grant yet to start is refilled, one on air closes up behind what has started, and compiling never lays out such a pick.
 - Eligibility is one queryset method, `Video.objects.listable()`.
 
 **Doing nothing works**
 
 An organization that never opens the app still has its slot filled: the slot's recipe goes onto each issued grant, the nightly fill picks up new uploads, and the grant compiles. If the recipe finds nothing eligible, the grant compiles empty and airs graphics.
 
-**Refilling until a day before air**
+**Refilling until the deadline**
 
-The nightly run refills every grant with a recipe that is open, or locked or compiled and more than 24 hours from air (`REFRESH_UNTIL`), in chronological order with one shared `ScheduleContext` that counts the compiled schedule and every grant's items. Items change only when the answer did, and a compiled grant whose answer changed is recompiled. So new uploads reach air within a day or two, and the exact automatic picks are firm about a day ahead.
+The nightly run refills every open grant with a recipe that has not reached its deadline (`still_filling`), in chronological order with one shared `ScheduleContext` that counts the compiled schedule and every grant's items. Items change only when the answer did. A grant whose deadline has just passed is filled one last time in the same run that locks it. From then on its automatic picks are as final as a hand-made list: the published week doesn't change, and a new upload first reaches the next week still open, 7–13 days ahead. A lock-exempt grant past its deadline isn't refilled either. Only a video that can no longer air (unpublished or deleted) changes a list after the deadline.
 
 ## Late uploads
 
@@ -269,14 +269,14 @@ A live programme is a `Video` that owns a `LiveTransmission` (its live source), 
 
 - Posters and scheduled graphics compile to `Scheduleitem` rows (`poster` or `graphic` set), but they aren't programmes: the public schedule and the EPG feeds leave them out (`include_fillers` shows them).
 - **Grants get one week's lead time.** Ordinary grants lock on the Monday before their week airs, 7–13 days ahead, and compile the following night. TV-Anytime and XMLTV read the compiled schedule.
-- Automatic picks can still change until 24 hours before air, and staff can change anything until air. A change updates the feeds like any other schedule change.
+- Automatic picks are final at the deadline too, so the whole published week is firm. Staff can change anything until air, and a change updates the feeds like any other schedule change.
 
 ## Nightly pipeline and compiling
 
 The existing CronJob keeps its 00:05 Europe/Oslo schedule and runs four steps. All receive the same `now`, and all are safe to re-run.
 
 1. **Issue.** For each recurring slot occurrence up to the end of the week after next, create a grant if none exists for that slot and start time (counting cancelled grants), with the slot's recipe attached. If the window overlaps an existing grant, skip it and log it: staff gave that airtime to someone else.
-2. **Fill.** Refill grants with a recipe, as in [Refilling until a day before air](#refilling-until-a-day-before-air).
+2. **Fill.** Refill grants with a recipe, as in [Refilling until the deadline](#refilling-until-the-deadline).
 3. **Lock.** Every open, non-exempt grant whose `locks_at` has passed locks. Items that can no longer be listed are dropped and logged. Pending uploads are kept.
 4. **Compile.** Each locked grant, and each lock-exempt grant past its deadline, is written to `Scheduleitem` as the layout places it, and marked compiled.
 
@@ -371,7 +371,7 @@ The rework touches every part of the scheduling code, so it also takes on five l
 | Keep the jukebox filling every gap | Works against a focused roster with less filler. Filler stays available, but only where staff schedule it. |
 | Jukebox in a member's leftover time | A member's slot airs only that member's content. |
 | Playout's gap graphics as schedule items | Gap graphics are playout's concern. Only graphics staff deliberately schedule are rows. |
-| Freeze automatic picks at the lock | Members set and forget, so new uploads should reach air soon. Refilling until a day before air does that; placeholders still give late uploaders a fixed spot. |
+| Refill automatic picks until a day before air | Was the rule until 2026-12: new uploads reached air within a day or two, but the published week kept changing after the deadline, so viewers and the EPG could not know it a week ahead. Placeholders give late uploaders a fixed spot instead. |
 | One generic fill rule (pool, ordering, mode), as first built | Every new need (a series, a jukebox theme) became another nullable column, members got "one video" by default, and hand edits lost automatic filling. Recipes with a table per kind and pinned items replaced it. |
 | JSON parameters on a recipe | No constraints, no foreign keys, no migrations. |
 | Back-to-back items | No breathing room between programmes and unprintable start times. |
@@ -447,3 +447,4 @@ Revisions to this record, with the pull requests that made each change. Version 
 | 2026-11-25 | Deleting a video takes it out of the lists that list it and refills the time. | django-api (this PR) | |
 | 2026-11-26 | Recipes pick only published videos; unpublishing one takes it out of what recipes picked it for. | django-api (this PR) | |
 | 2026-11-27 | Jukebox grants are padded like any other; the jukebox airs each video at most once per window. | django-api #203 | |
+| 2026-12-08 | Automatic picks are final at the deadline, like hand-made lists; the published week no longer changes for planned reasons. | django-api (this PR) | |
