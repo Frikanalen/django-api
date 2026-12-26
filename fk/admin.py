@@ -5,11 +5,12 @@ from base64 import b64encode
 from django.contrib import admin, messages
 from django.contrib.auth.admin import UserAdmin as BaseUserAdmin
 from django.contrib.auth.models import Group
+from django.db.models import Q
 from django.http import HttpResponseRedirect
 from django.template.response import TemplateResponse
 from django.urls import reverse
 from django.utils import timezone
-from django.utils.html import format_html
+from django.utils.html import format_html, format_html_join
 from django.utils.text import capfirst
 
 from fk.forms import UserChangeForm, UserCreationForm
@@ -51,7 +52,9 @@ class UserAdmin(BaseUserAdmin):
         ("Personal info", {"fields": ("date_of_birth", "phone_number", "first_name", "last_name")}),
         ("Administrative info", {"fields": ("identity_confirmed",)}),
         ("Permissions", {"fields": ("is_superuser",)}),
+        ("Organizations", {"fields": ("organization_roles",)}),
     )
+    readonly_fields = ("organization_roles",)
     # add_fieldsets is not a standard ModelAdmin attribute. UserAdmin
     # overrides get_fieldsets to use this attribute when creating a user.
     add_fieldsets = (
@@ -60,9 +63,49 @@ class UserAdmin(BaseUserAdmin):
             {"classes": ("wide",), "fields": ("email", "date_of_birth", "password1", "password2")},
         ),
     )
-    search_fields = ("email",)
+    # Finding someone by organization name lists everyone in it.
+    search_fields = ("email", "first_name", "last_name", "organization__name", "editor__name")
     ordering = ("email",)
     filter_horizontal = ()
+
+    @admin.display(description="Roles")
+    def organization_roles(self, user):
+        """Every organization the user is editor or member of, with the
+        role, each linked to the organization's admin page."""
+        if not user.pk:
+            return "-"
+        orgs = (
+            Organization.objects.filter(Q(editor=user) | Q(members=user))
+            .distinct()
+            .order_by("name", "id")
+        )
+        member_of = set(user.organization_set.values_list("pk", flat=True))
+        rows = []
+        for org in orgs:
+            roles = []
+            if org.editor_id == user.pk:
+                roles.append("Editor")
+            if org.pk in member_of:
+                roles.append("Member")
+            notes = []
+            if org.fkmember:
+                notes.append("Frikanalen member")
+            if org.is_rogue:
+                notes.append("suspended")
+            rows.append(
+                (
+                    reverse("admin:fk_organization_change", args=[org.pk]),
+                    org.name,
+                    ", ".join(roles),
+                    f" ({', '.join(notes)})" if notes else "",
+                )
+            )
+        if not rows:
+            return "Not in any organization."
+        return format_html(
+            '<ul style="margin:0;padding-left:1.2em">{}</ul>',
+            format_html_join("", '<li><a href="{}">{}</a>: <strong>{}</strong>{}</li>', rows),
+        )
 
 
 class VideoFileInline(admin.StackedInline):
