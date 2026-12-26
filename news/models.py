@@ -45,7 +45,7 @@ class Bulletin(models.Model):
     With an `article` it is also a news article on the website, at
     /news/<slug>, where the text for the screen is its summary in the list."""
 
-    ARTICLE_LENGTH = 50_000
+    ARTICLE_LENGTH = 200_000
 
     class Template(models.TextChoices):
         STANDARD = "standard", "Vanlig"
