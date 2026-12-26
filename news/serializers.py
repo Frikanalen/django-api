@@ -11,6 +11,11 @@ class BulletinSerializer(serializers.ModelSerializer):
     # the hyperlinking bought nothing and only differed from its siblings.
     created_time = serializers.DateTimeField(source="created", read_only=True)
     updated_time = serializers.DateTimeField(source="updated", read_only=True)
+    published_time = serializers.DateTimeField(
+        read_only=True,
+        allow_null=True,
+        help_text="When readers first could see it: publishing, or `starts_at` if that is later.",
+    )
     pages = serializers.ListField(
         child=serializers.CharField(allow_blank=True),
         read_only=True,
@@ -47,11 +52,27 @@ class BulletinSerializer(serializers.ModelSerializer):
             "priority",
             "on_air",
             "on_infographics",
+            "article",
+            "slug",
+            "published_time",
         )
         model = Bulletin
 
     def get_is_current(self, bulletin: Bulletin) -> bool:
         return bulletin.is_current()
+
+    def validate_slug(self, slug: str | None) -> str | None:
+        slug = slug or None
+        if (
+            self.instance is not None
+            and self.instance.published_at is not None
+            and self.instance.slug
+            and slug != self.instance.slug
+        ):
+            raise serializers.ValidationError(
+                "The address can't change once the bulletin has been published."
+            )
+        return slug
 
     def validate(self, attrs):
         # The model's own checks (page count, dates), on the row as it

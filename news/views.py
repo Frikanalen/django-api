@@ -10,21 +10,26 @@ from .models import Bulletin
 from .serializers import BulletinSerializer
 
 PLACEMENTS = {"air": "on_air", "infographics": "on_infographics"}
+WEB = "web"
 
 
 class BulletinFilter(filters.FilterSet):
     placement = filters.ChoiceFilter(
-        choices=[(name, name) for name in PLACEMENTS],
+        choices=[(name, name) for name in (*PLACEMENTS, WEB)],
         method="filter_placement",
         help_text="Only the bulletins that are showing there now: `air` for the "
-        "on-air graphics, `infographics` for the infographics rotation.",
+        "on-air graphics, `infographics` for the infographics rotation, `web` for the "
+        "news articles on the website, newest first. An article stays there after `ends_at`.",
     )
+    slug = filters.CharFilter(help_text="The news article at this address.")
 
     class Meta:
         model = Bulletin
-        fields = ["placement"]
+        fields = ["placement", "slug"]
 
     def filter_placement(self, queryset, name, value):
+        if value == WEB:
+            return queryset.on_web()
         return queryset.current().filter(**{PLACEMENTS[value]: True})
 
 
@@ -34,7 +39,8 @@ class BulletinFilter(filters.FilterSet):
 class BulletinViewSet(viewsets.ModelViewSet):
     """
     Messages from the channel, shown between programmes by the on-air
-    graphics and in the infographics rotation. Anyone can read the
+    graphics and in the infographics rotation, and as news articles on the
+    website when they have an `article`. Anyone can read the
     published ones; staff see every one and edit them. Highest priority
     first, then newest.
     """

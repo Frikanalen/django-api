@@ -2,6 +2,7 @@ from datetime import datetime
 
 from django.core.exceptions import ValidationError
 from django.db import models
+from django.db.models.functions import Greatest
 from django.utils import timezone
 from django.utils.translation import gettext as _
 
@@ -18,13 +19,33 @@ class BulletinQuerySet(models.QuerySet):
             is_published=True,
         )
 
+    def on_web(self, now: datetime | None = None):
+        """The news articles on the website, newest first. `ends_at` takes a
+        bulletin off the screens; its article stays up."""
+        now = now or timezone.now()
+        return (
+            self.filter(
+                models.Q(starts_at__isnull=True) | models.Q(starts_at__lte=now),
+                is_published=True,
+                slug__isnull=False,
+            )
+            .exclude(article="")
+            # PostgreSQL's GREATEST passes over nulls, as published_time does.
+            .order_by(Greatest("published_at", "starts_at").desc(), "-id")
+        )
+
 
 class Bulletin(models.Model):
     """A message from the channel: a heading and a text, shown between
     programmes by the on-air graphics and in the infographics rotation.
     It is paged for the screen like a text poster
     (:mod:`scheduling.posters`), and it stops by itself at `ends_at`, so
-    a message is never on air after it has gone out of date."""
+    a message is never on air after it has gone out of date.
+
+    With an `article` it is also a news article on the website, at
+    /news/<slug>, where the text for the screen is its summary in the list."""
+
+    ARTICLE_LENGTH = 50_000
 
     class Template(models.TextChoices):
         STANDARD = "standard", "Vanlig"
@@ -52,6 +73,24 @@ class Bulletin(models.Model):
         default=True, help_text="Shown in the infographics rotation."
     )
 
+    article = models.TextField(
+        blank=True,
+        default="",
+        max_length=ARTICLE_LENGTH,
+        help_text="The full article on the website, in Markdown. Empty: no article.",
+    )
+    slug = models.SlugField(
+        max_length=80,
+        unique=True,
+        null=True,
+        blank=True,
+        help_text="The article's address on the website: /news/<slug>. "
+        "Fixed once the bulletin has been published.",
+    )
+    published_at = models.DateTimeField(
+        null=True, editable=False, help_text="When it was first published."
+    )
+
     objects = BulletinQuerySet.as_manager()
 
     class Meta:
@@ -67,6 +106,21 @@ class Bulletin(models.Model):
 
     def __str__(self):
         return f'[Bulletin "{self.heading}"]'
+
+    def save(self, *args, **kwargs):
+        if self.is_published and self.published_at is None:
+            self.published_at = timezone.now()
+            if kwargs.get("update_fields") is not None:
+                kwargs["update_fields"] = {*kwargs["update_fields"], "published_at"}
+        super().save(*args, **kwargs)
+
+    @property
+    def published_time(self) -> datetime | None:
+        """When readers first could see it: publishing, or the start date if
+        that came later."""
+        if self.published_at is None or self.starts_at is None:
+            return self.published_at
+        return max(self.published_at, self.starts_at)
 
     @property
     def pages(self) -> list[str]:
@@ -94,5 +148,7 @@ class Bulletin(models.Model):
             raise ValidationError(
                 {"text": f"A bulletin has at most {posters.MOST_SLIDES} pages on screen."}
             )
+        if self.article.strip() and not self.slug:
+            raise ValidationError({"slug": "An article needs an address."})
         if self.starts_at and self.ends_at and self.ends_at <= self.starts_at:
             raise ValidationError({"ends_at": "It has to end after it starts."})
