@@ -1,5 +1,19 @@
 # Changelog
 
+## [4.1.0](https://github.com/Frikanalen/django-api/compare/v4.0.0...v4.1.0) (2026-12-26)
+
+
+### Features
+
+* **news:** let a bulletin carry a news article for the website ([#216](https://github.com/Frikanalen/django-api/issues/216)) ([9ec2e69](https://github.com/Frikanalen/django-api/commit/9ec2e693a3ca903537b696bd32b6c1b405802049))
+
+
+### Bug Fixes
+
+* **auth:** store user emails in lower case and log in case-insensitively ([#214](https://github.com/Frikanalen/django-api/issues/214)) ([8b1189e](https://github.com/Frikanalen/django-api/commit/8b1189e623932bcf52da0058850b020afd7884a2))
+* **chart:** staging refresh finds its tables after pg_restore ([#215](https://github.com/Frikanalen/django-api/issues/215)) ([9b4cf1e](https://github.com/Frikanalen/django-api/commit/9b4cf1e9d84ec962e7e44d20c5b9ac73de5c566b))
+* **stortinget:** keep Democracy Now! rerun videos, unpublished ([#208](https://github.com/Frikanalen/django-api/issues/208)) ([fc4b635](https://github.com/Frikanalen/django-api/commit/fc4b6356e27b4b0511db92e93e058e891dfe7dbd))
+
 ## [4.0.0](https://github.com/Frikanalen/django-api/compare/v3.16.0...v4.0.0) (2026-12-01)
 
 
