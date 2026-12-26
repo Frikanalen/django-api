@@ -255,3 +255,64 @@ def test_it_has_to_end_after_it_starts() -> None:
         format="json",
     )
     assert response.status_code == status.HTTP_400_BAD_REQUEST
+
+
+def test_an_article_is_on_the_website_from_its_start_and_stays() -> None:
+    now = timezone.now()
+    make_bulletin("No article", slug="no-article")
+    make_bulletin("Draft", article="x", slug="draft", is_published=False)
+    make_bulletin("Not yet", article="x", slug="not-yet", starts_at=now + timedelta(hours=1))
+    # Off the screens, still on the website; published now, before the next
+    # one, whose start date is what readers saw.
+    make_bulletin("Over", article="# Hei", slug="over", ends_at=now - timedelta(minutes=1))
+    make_bulletin("Later", article="x", slug="later", starts_at=now - timedelta(days=1))
+    make_bulletin("Off air", article="x", slug="off-air", on_air=False, priority=-1)
+    Bulletin.objects.filter(slug="over").update(published_at=now - timedelta(hours=2))
+    Bulletin.objects.filter(slug="later").update(published_at=now - timedelta(days=2))
+
+    url = reverse("news:bulletin-list")
+    for client in (APIClient(), staff_client()):
+        results = client.get(url, {"placement": "web"}).json()["results"]
+        assert [item["slug"] for item in results] == ["off-air", "over", "later"]
+    assert results[1]["article"] == "# Hei"
+    assert datetime.fromisoformat(results[2]["publishedTime"]) == now - timedelta(days=1)
+
+    def at(slug: str) -> int:
+        return APIClient().get(url, {"placement": "web", "slug": slug}).json()["count"]
+
+    assert (at("over"), at("not-yet"), at("draft"), at("nothing")) == (1, 0, 0, 0)
+
+
+def test_an_article_needs_an_address_of_its_own() -> None:
+    client = staff_client()
+    url = reverse("news:bulletin-list")
+    article = {"heading": "h", "text": "t", "article": "Tekst"}
+
+    assert client.post(url, article, format="json").status_code == status.HTTP_400_BAD_REQUEST
+    first = client.post(url, {**article, "slug": "40c3"}, format="json")
+    assert first.status_code == status.HTTP_201_CREATED
+    assert first.json()["publishedTime"] is None
+    again = client.post(url, {**article, "slug": "40c3"}, format="json")
+    assert again.status_code == status.HTTP_400_BAD_REQUEST
+    # Without an article there is no address, and any number can lack one.
+    for _ in range(2):
+        response = client.post(url, {"heading": "h", "text": "t", "slug": ""}, format="json")
+        assert response.status_code == status.HTTP_201_CREATED
+        assert response.json()["slug"] is None
+
+
+def test_the_address_is_fixed_once_published() -> None:
+    client = staff_client()
+    bulletin = make_bulletin("Draft", article="x", slug="first", is_published=False)
+    url = reverse("news:bulletin-detail", args=[bulletin.pk])
+
+    assert client.patch(url, {"slug": "second"}, format="json").status_code == status.HTTP_200_OK
+    published = client.patch(url, {"is_published": True}, format="json").json()["publishedTime"]
+    assert published is not None
+
+    refused = client.patch(url, {"slug": "third"}, format="json")
+    assert refused.status_code == status.HTTP_400_BAD_REQUEST
+    # Taken down, corrected and put back, it keeps its address and its date.
+    client.patch(url, {"is_published": False, "slug": "second"}, format="json")
+    back = client.patch(url, {"is_published": True, "article": "y"}, format="json").json()
+    assert (back["slug"], back["publishedTime"]) == ("second", published)

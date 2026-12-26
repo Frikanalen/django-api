@@ -8,6 +8,8 @@ class BulletinAdmin(admin.ModelAdmin):
     fields = [
         "heading",
         "text",
+        "article",
+        "slug",
         "template",
         "is_published",
         ("starts_at", "ends_at"),
@@ -24,5 +26,6 @@ class BulletinAdmin(admin.ModelAdmin):
         "on_infographics",
         "created",
     ]
+    prepopulated_fields = {"slug": ["heading"]}
     list_filter = ["is_published", "on_air", "on_infographics", "template"]
     search_fields = ["heading", "text"]
