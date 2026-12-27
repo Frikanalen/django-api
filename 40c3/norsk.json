@@ -1,0 +1,362 @@
+{
+ "2576": {
+  "original": "40C3: Opening Ceremony",
+  "title": "40C3: Åpningsseremoni",
+  "text": "Mønsterborgere, finn plassene deres!"
+ },
+ "3955": {
+  "original": "They Can't Stop the Signal",
+  "title": "De kan ikke stanse signalet",
+  "text": "8 år, 100 land, 500 publiseringer: Distributed Denial of Secrets (DDoSecrets) har ført arven etter de store lekkasjene videre ved å avsløre og ta vare på informasjon som ellers ville vært hemmelig eller sensurert. Til tross for anklager, trusler, statlig etterforskning, ulovlige razziaer og forsøk på å lokke dem i felle fortsetter DDoSecrets å publisere e-poster fra politi og andre myndigheter, ekstremistgrupper og Epstein. De har også publisert identiteten til etterretningsoffiserer og filer som avslører hvitvasking utført av selskaper og oligarker. Grunnleggeren Emma Best forteller hvordan organisasjonen har overlevd i fiendtlige omgivelser, hvordan lekkasjene har overlevd etter WikiLeaks, og hvordan vi kan sikre at de også overlever etter DDoSecrets."
+ },
+ "3935": {
+  "original": "The big lobby hack? EU Digital Omnibus targeting GDPR",
+  "title": "Den store lobbykuppen? EUs digitale omnibus og angrepet på GDPR",
+  "text": "EU vedtar flere omnibuslover som offisielt skal forenkle regelverket og samtidig holde beskyttelsen på et høyt nivå. Men hva skjedde da turen kom til personvernet og GDPR? Hvordan gikk lobbygrupper og nasjonale regjeringer så raskt fra forenkling til å avskaffe rettigheter, særlig når det gjelder beskyttelse mot KI? Hvilke strukturelle knep brukte EU-kommisjonen for å overvinne motstanden, og i hvilken grad er det inkompetanse som har skylden?"
+ },
+ "2718": {
+  "original": "End-to-End Encryption is not the End of the Story: Security and Privacy Issues in Signal, WhatsApp & Co.",
+  "title": "Ende-til-ende-kryptering er ikke hele historien: Sikkerhet og personvern i Signal, WhatsApp og andre",
+  "text": "Milliarder av mennesker stoler på meldingstjenester som Signal og WhatsApp fordi de er ende-til-ende-kryptert (E2EE). Det er bra, men det er ikke hele historien. De siste årene har vi vist at garantiene brukerne regner med at tjenesten gir, for eksempel at alle ser den samme gruppesamtalen, kan svikte i det stille. Foredraget tar deg med på en rundtur i blindsonene som krypteringen ikke dekker: å pinge en hvilken som helst bruker i det skjulte bare med telefonnummeret, å kartlegge og telle alle brukerne på en hel meldingsplattform, og å bryte samsvaret i gruppesamtaler, slik at ett ondsinnet medlem kan vise ulike versjoner av samme samtale til ulike personer, unngå moderering og manipulere avstemninger. Ingen krypterte meldinger kom til skade under forskningen."
+ },
+ "2819": {
+  "original": "Celestial navigation with lots of math",
+  "title": "Navigasjon etter stjernene med mye matematikk",
+  "text": "Utviklingen av skipskronometeret på midten av 1700-tallet hjalp til med å besvare det evige spørsmålet «hvor er jeg?», men skapte et nytt problem: Hvordan vet du at det dyre kronometeret ditt faktisk går riktig? I foredraget viser jeg hvordan du kan regne ut klokkeslettet ved å korrigere sekstantmålinger av avstanden mellom månen og sola med en spesiell regnestav jeg har laget selv. Jeg viser også hvordan du finner posisjonen din grafisk med interceptmetoden, ut fra en løpende stedsbestemmelse fra sola når den står høyest på dagen, helt uten elektroniske datamaskiner."
+ },
+ "2870": {
+  "original": "Lessons Learned: Building Open Chips in a Closed Fab",
+  "title": "Lærdommer: Å bygge åpne databrikker i en lukket fabrikk",
+  "text": "Jeg har vært med på å bygge Baochip-1x, en mikrokontroller med stort sett åpen RTL. Det er den første allment tilgjengelige mikrokontrolleren med stort sett åpen maskinvare som er produsert i TSMCs 22 nm-prosess. For å få nytte av tettheten og ytelsen i en moderne brikkeprosess må man strekke ut en hånd og alliere seg med erfarne, men tradisjonelle ingeniører som aldri har møtt åpen kildekode-kulturen. Jeg deler underholdende og av og til oppsiktsvekkende historier fra veien fram til en ferdig Baochip-1x. Jeg forteller også om jakten på praktisk bruk av åpent silisium. Så langt har jeg funnet at fordelene ikke ligger på maskinvarenivå: Den største gevinsten ved åpen maskinvare viser seg i kvaliteten og dybden i programvaremiljøet rundt den."
+ },
+ "2843": {
+  "original": "frag8: How One WiFi Driver Bug Hits Every Router That Ships It",
+  "title": "frag8: Én feil i en WiFi-driver rammer alle ruterne som bruker den",
+  "text": "Én eneste memcpy uten kontroll i MediaTeks referanse-SDK for WiFi-drivere gir en angriper mulighet til å kjøre kode på kjernenivå på enhver ruter som leveres med den. Ingen passord, ingen PIN-kode, ingen handling fra brukeren. Bare radiorekkevidde og en bærbar PC.\n\nMediaTek leverer den som referansekode til alle produsenter som bruker WiFi-brikkene deres. Jeg har bekreftet fungerende angrep på to ulike forbrukerrutere fra to ulike produsenter, med to ulike generasjoner av brikker. Feilen har ligget i koden i over ti år.\n\nJeg utnyttet den først på en TP-Link-ruter, og bekreftet og utnyttet deretter den samme feilen på en ASUS-ruter med et MediaTek-brikkesett av nåværende generasjon.\n\nForedraget handler om hvordan angrepene ble utviklet, verktøyene jeg måtte bygge underveis, og kampen for å varsle tre leverandører på én gang. En av dem lukket først saken, før den ble tatt opp igjen gjennom koordinert varsling via CERT/CC.\n\nSårbarheten er registrert som CVE-2026-79062. Sikkerhetsvarsler finnes hos CERT/CC ([VU#171529](https://kb.cert.org/vuls/id/171529)), MediaTek og TP-Link."
+ },
+ "2680": {
+  "original": "How we liberated WiFi-based distance measurement on proprietary hardware (ESP32-C3)",
+  "title": "Hvordan vi frigjorde avstandsmåling med WiFi på lukket maskinvare (ESP32-C3)",
+  "text": "ESP32-C3 har en udokumentert maskinvarefunksjon som kan tidsstemple utgående og innkommende WiFi-pakker med en nøyaktighet på rundt 1,5 nanosekunder, beregnet på avstandsmåling ut fra signalets gangtid. I Espressifs offisielle bibliotek er funksjonen ikke tilgjengelig for apputviklere. Den brukes bare internt til WiFi FTM, en protokoll for avstandsmåling som er standardisert i IEEE 802.11mc. Fordi FTM har noen begrensninger og forbehold som gjør den vanskelig å bruke i virkelige prosjekter, har vi laget et tredjepartsbibliotek som gir utviklere direkte tilgang til funksjonen. Dermed kan man eksperimentere med og lage egne protokoller basert på tidsstempler."
+ },
+ "3737": {
+  "original": "Notes from AI Hell",
+  "title": "Notater fra KI-helvetet",
+  "text": "Vi lever i KI-helvetet. KI-agenter blir hyret inn for å forhandle, argumentere og utmanøvrere andre på våre vegne. Dagens KI-agenter er bygget som leiesoldater: lojale, kanskje for lojale, mot den som har satt dem i arbeid. Foredraget bygger på den interaktive forestillingen vår «[All Inclusive AI Hell Cruise](https://malpractice.network/works/all-inclusive-ai-hell-cruise/)» og stiller et kritisk spørsmål om den nye «agentøkonomien»: Hva skjer med oss som kjærester, venner, kolleger og borgere når hver og en av oss blir hersker over et lite hoff av føyelige leiesoldater?"
+ },
+ "3336": {
+  "original": "A SpaceX Odyssey: Hacking the Starlink User Terminal",
+  "title": "En romodyssé med SpaceX: Å hacke Starlink-terminalen",
+  "text": "Som følge av de siste årenes konflikter har Starlink blitt et viktig mål for statlige aktører som prøver å forstyrre, slå ut eller kapre nettverket. SpaceX' første forsvarslinje mot truslene er å begrense tilgangen til de interne tjenestene ved å låse ned inngangsporten: brukerterminalen til Starlink, gjerne kalt «the Dish».\n\nVi presenterer beskyttelsen SpaceX har bygget inn, og hvordan vi kom oss forbi den med en komplett angrepskjede. Tidligere angrep krevde at man åpnet terminalen fysisk. Vårt krever bare tilgang til lokalnettet. Vi viser hvordan vi skaffet og analyserte fastvaren, fant og utnyttet en sårbarhet for fjernkjøring av kode, utviklet nye angrepsteknikker mot minnehåndtereren mallocng i musl, og til slutt brøt ut av programmets sandkasse ved å angripe kjernen.\n\nVi avslutter med hvordan vi varslet SpaceX, og hvilke tiltak de har innført for å rette sårbarhetene og styrke plattformen mot lignende angrep i framtiden."
+ },
+ "2782": {
+  "original": "How to run an Ebola disease Treatment Center...",
+  "title": "Hvordan drive et behandlingssenter for ebola",
+  "text": "… når det ikke finnes noen godkjent vaksine og ingen godkjent spesifikk behandling, du befinner deg midt i ødemarken i Afrika, og det eneste som skiller deg fra det dødelige Bundibugyo-viruset, er et tynt lag plast og at hundrevis av medarbeidere følger reglene strengt og er ærlige."
+ },
+ "2617": {
+  "original": "We don't need Mythos, we have Mythos at home - ablating frontier MoE LLM models for security research",
+  "title": "Vi trenger ikke Mythos, vi har Mythos hjemme: Å fjerne sperrene i store språkmodeller",
+  "text": "KI i skyen har en enorm blindsone når det gjelder digitalt forsvar: «sikkerhetsstraffen». Da jeg prøvde å skrive en WAF-regel mot et kritisk nulldagsangrep i jobben min, fikk de kommersielle språkmodellene panikk og nektet, fordi forespørselen lignet på ondsinnet bruk. Huggingface oppdaget et lignende problem da de prøvde å forsvare seg mot OpenAI-angrepet. Angriperne møter ikke slik motstand: De kjører allerede modeller uten sperrer på egne maskiner, i maskinfart. Og den som er avhengig av skytjenester fra USA eller Kina, gir i praksis en fremmed stat en av-bryter for forsvaret sitt.\n\nFor å ta tilbake kontrollen bygde jeg en ny variant av SGLang med åpen kildekode, som omgår sikkerhetsfiltrene i store MoE-modeller i produksjonsklasse (som GLM-5.3), helt lokalt. Foredraget viser det tekniske: en mekanisme som fanger opp aktiveringer under kjøring uten å allokere minne, og styring av aktiveringene i sanntid. Jeg viser hvordan jeg pakket motoren inn i en CMA-ES-optimalisering som automatisk finner nøyaktig de styringsvektene som trengs for å fjerne sperrene uten at modellen begynner å produsere rent søppel. Til slutt viser jeg hvordan endringene kan bakes rett inn i FP8-modellfiler, så de kjører på vanlige motorer uten ekstra kostnad."
+ },
+ "3652": {
+  "original": "Abolish centralized identity - how to shift the paradigm from server-controlled to decentralized profiles",
+  "title": "Avskaff den sentraliserte identiteten: Fra tjenerstyrte til desentraliserte profiler",
+  "text": "Retten til å forlate: Hvordan kan vi gå fra digital suverenitet, der du velger din egen nærmest føydale fødererte tjener, til ekte digital autonomi? Chatmail-økosystemet, som brukes av apper som Delta Chat, viser hvordan vi kan ta kontrollen over profilene våre fra tjenerne og legge den i desentralisert kryptografi som enheten selv eier."
+ },
+ "3775": {
+  "original": "\"All we need is love... and solidarity\" - Eine politische Dating-App gegen den Faschismus",
+  "title": "«Alt vi trenger er kjærlighet … og solidaritet»: En politisk datingapp mot fascismen",
+  "text": "Vi ser på de fire første månedene med høyreregjering i Sachsen-Anhalt. Hva har AfD allerede ødelagt, og hvordan kjemper venstresiden imot lokalt? Og hvordan kan dere enkelt bli aktive og vise solidaritet? Vi lanserer Sugar-Wessi, datingappen vår til støtte for venstreprosjekter i Øst-Tyskland."
+ },
+ "3362": {
+  "original": "KI-Bullshit im Beruf - und was man als Betriebsrat dagegen tun kann",
+  "title": "KI-tull på jobben, og hva tillitsvalgte kan gjøre med det",
+  "text": "Virkningene av KI på det tyske arbeidsmarkedet er til å ta og føle på: KI ordner det, tror sjefen. Claude og resten blir skyflet inn på pultene til programvareutviklere, dessverre ofte som universalmiddel for bedriftenes fantasier om å spare inn ansatte. Hvis ingen midt oppi alle forhåpningene ser utfordringene, skader det hele virksomheten. Foredraget tar for seg den nye arbeidshverdagen i IT og viser hvordan den tyske bedriftsforfatningsloven sikrer at de berørte får være med og bestemme når det gjelder KI."
+ },
+ "3252": {
+  "original": "Securing Future Railway Radio – What we can learn from GSM-R",
+  "title": "Sikrere togradio: Hva vi kan lære av GSM-R",
+  "text": "Dette begynte som en historie om hvordan vi prøvde å låne et tog. Nå har det blitt en historie om hvordan vi holder tog sikre i framtiden.\n\nFor tre år siden, etter 37C3, ville vi vise at angrepet beskrevet av Chothia med flere lar seg gjennomføre i praksis: å sende en forfalsket kjøretillatelse til et tog. Naive som vi var, trodde vi at vi bare kunne gjenskape det.\n\nSiden da har vi lest standarder, mengder av standarder. Vi har snakket med leverandører av togradioutstyr, jernbaneingeniører, lokførere og enda flere jernbaneingeniører, og lært mye. Det meste motsa hverandre.\n\nSå vi begynte å bygge vår egen lab, uten penger. Vi moderniserte, ryddet opp i og automatiserte gamle programpakker, reddet utstyr fra gamle forskningsprosjekter, utvidet Osmocom-komponenter, forhandlet på eBay, satte opp både en lovlig og en falsk basestasjon og skrev en teknisk rapport. Den første manuelle knekkingen tok rundt 30 minutter. Nå går det automatisk på under 30 sekunder. Vi har også loddet vår egen USB-lader til en togtelefon med særegen kontakt.\n\nVi har ennå ikke ~~stjålet~~ lånt et tog, men vi har undersøkt og avlivet flere myter om datasikkerhet på jernbanen: Forskyvningene som trengs til Kraken-angrepet (26C3), er de samme i GSM og GSM-R, Euroradio-protokollen gir ingen kryptering, og det brukes mer enn én nøkkel til å sikre nettforbindelsene mellom tog og sikringsanlegg.\n\nI foredraget forteller vi hva som skal til for å komme fra et publisert angrep til en fungerende togradiolab, hvilke antakelser som overlevde møtet med virkeligheten, og hva som fortsatt mangler før vi kan vise angrepet: bedre forståelse av ERTMS/ETCS-meldingene, en måte å utløse dem på med vilje, og lovlig tilgang til et tog med ETCS nivå 2.\n\nDet er viktig å forstå GSM-R med dets fordeler og svakheter, fordi etterfølgeren standardiseres nå. GSM-R ble definert på 90-tallet og blir ryggraden i systemet til minst 2035. Vi kan derfor regne med at etterfølgeren FRMCS (Future Railway Mobile Communication System) skal sikre togene våre i mange tiår. De første testene er i gang, men det finnes lite offentlig informasjon. Vi tror at en åpen diskusjon mellom bransjen og sikkerhetsmiljøet kan gi resultater som holder jernbanen sikker i år 2100."
+ },
+ "3529": {
+  "original": "Bikesharing selber hacken: Der Esel läuft",
+  "title": "Bygg din egen bysykkelordning: Eselet går",
+  "text": "På 36C3 i 2019 viste foredraget «Verkehrswende selber hacken» hvordan man bygger en bysykkelordning selv. I Aachen tok vi det bokstavelig: Siden 2022 har foreningen esel.ac drevet en frivillig bysykkelordning med rundt 25 sykler fra gaver og politiets hittegodsauksjoner. Vi forteller hvordan man bygger opp noe slikt, alt som går galt i hverdagen, og hvorfor eselet går likevel. Som regel."
+ },
+ "3683": {
+  "original": "Graswurzel statt Gatekeeper - Wie das Chaos Wissenschaft selbst in die Hand nimmt",
+  "title": "Grasrot i stedet for portvoktere: Når hackermiljøet tar forskningen i egne hender",
+  "text": "Et godt liv for alle er mulig! For å komme dit trengs det forskning for mennesker, ikke for profitt. Chaotischer Catalysator startet i 2022 og støtter masterstudenter som skaper samfunnsnytte med forskningen sin. Sammen tar vi hackermiljøets blikk på teknologi inn på universiteter og institutter, og styrker data- og faktagrunnlaget for morgendagens forandring. I foredraget viser vi hva en sammenslutning innenfor Chaos Computer Club kan få til med penger, veiledning og nettverk."
+ },
+ "2834": {
+  "original": "Data Silence: How Environmental Monitoring Systems Are Built Not to See",
+  "title": "Taushet i data: Hvordan miljøovervåkingen er bygget for ikke å se",
+  "text": "Miljøovervåking skal fortelle oss når lufta er giftig, vannet er forurenset og landet er i ferd med å dø. Ofte gjør den ikke det. Ikke fordi skaden er usynlig, men fordi systemene er bygget på måter som skaper fravær.\n\nForedraget introduserer «taushet i data»: gapet mellom det lokalsamfunn er vitne til, og det institusjonenes registre erkjenner. Med dokumenterte saker fra hele verden går jeg gjennom hvordan overvåkingen unnlater å se: hvor sensorene er plassert og hvor de ikke er det, hvilke prøver som utelates før tallene regnes ut, hvem som får rapportere om sin egen forurensning, sensorer som er tuklet med, programvare som vet når den blir testet, og datastrømmer som rett og slett er slått av.\n\nI alle sakene ble tausheten brutt utenfra: med prøver tatt av innbyggere, satellittbilder, omvendt utvikling og dokumentanalyse på dugnad. Jeg presenterer Satellite Testimony, en rettsteknisk metode som gjør dette mønsteret til en fast framgangsmåte. Den kobler åpne satellittbilder med bekreftede vitneskildringer fra lokalsamfunnet, med sporbar beviskjede, og er laget for å oppfylle kravene til bevis. Jeg er også tydelig på hva metoden ikke kan se.\n\nForedraget slutter med et spørsmål til salen: Hvis overvåkingens infrastruktur kan vendes mot befolkninger, kan da de åpne dataenes infrastruktur vendes mot institusjonene?"
+ },
+ "3521": {
+  "original": "BirdGPT: Wer trainiert hier eigentlich wen?",
+  "title": "BirdGPT: Hvem trener egentlig hvem?",
+  "text": "Jeg har bygget en boks der ville meiser betjener en generativ KI. Foran en glassrute sitter det larver knyttet til brytere. Når en fugl utløser en bryter, lager KI-en bilder og prøver deretter å tolke hva fuglen ville.\n\nFuglen gjør et enkelt valg, systemet fyller ut resten og tolker til slutt hvilken hensikt som kan ha ligget bak. Med generativ KI gjelder det samme spørsmålet også for oss: Hva betyr «ja, det var dette jeg ville» når en modell har tatt valg som vi kanskje ikke engang la merke til?\n\nSpørsmålet handler ikke bare om kunst. Også i matematikk, programmering og andre felt forhandles det nå på nytt om hvordan hensikt, forståelse og resultat henger sammen."
+ },
+ "3620": {
+  "original": "Digitale Brieftaschen für alle? Wohin führt die EUDI-Wallet?",
+  "title": "Digital lommebok til alle? Hvor er EUDI-lommeboka på vei?",
+  "text": "En statusrapport rett før den tyske utgaven av EUDI-lommeboka lanseres. Hvor står vi juridisk, teknisk og funksjonelt? Hvordan har de politiske rammene for digital identitet utviklet seg i Tyskland og EU? Hvor mye kontroll og selvbestemmelse har innbyggerne egentlig? Er dette virkelig ID-kortet på mobilen? Er det sikkert? Er det ferdig? Hvem får i det hele tatt en lommebok? Hvem fikk være med på å utforme den? Er det fornuftig å ville gjøre alt med en lommebok? Mange spørsmål og svar om den digitale lommeboka, som i Tyskland heter d-you, rett før den lanseres 2. januar 2027."
+ },
+ "3391": {
+  "original": "Blind Date mit dem Texteditor",
+  "title": "Blind date med tekstredigeringsprogrammet",
+  "text": "Å jobbe som programvareutvikler med nedsatt syn? Ikke noe problem, dette er måten jeg gjør det på. Jeg forteller om hverdagen min som svaksynt utvikler og viser direkte hvordan det ser ut og høres ut. Vent deg en omfattende demonstrasjon av en uvanlig ferdighet som ikke alle har."
+ },
+ "3381": {
+  "original": "Key Knowledge for Model Citizens (Lockpicking)",
+  "title": "Nøkkelkunnskap for mønsterborgere: Låsdirking",
+  "text": "Vi gir en oversikt over nøklenes og låsenes verden og hvordan man åpner dem, for alle mønsterborgerne på 40C3. Vi forlater den vanlige låsdirkingen og forklarer metoder som slagnøkler, elektriske dirkepistoler og dirking av borhullslåser, og viser angrep på elektroniske låser og bruk av 3D-printing."
+ },
+ "3584": {
+  "original": "Community Accountability und der Umgang mit sexualisierter Gewalt im Chaos",
+  "title": "Ansvar i fellesskapet: Seksualisert vold i hackermiljøet",
+  "text": "Hvordan kan vi i hackermiljøet håndtere seksualisert vold bedre? Eller til og med bidra til å forebygge? Hva fungerer allerede godt? Hvor kan vi fortsatt bli bedre?"
+ },
+ "3595": {
+  "original": "Jucheware: Inside the Everyday Software of North Korean IT Workers",
+  "title": "Jucheware: Hverdagsprogrammene til nordkoreanske IT-arbeidere",
+  "text": "Nordkoreanske dataangrep blir gransket nøye, men den dagligdagse, ikke-fiendtlige programvaren som utvikles i Nord-Korea, er fortsatt en svart boks. Nylig har den stadig større, ulovlige ordningen med nordkoreanske «IT-arbeidere» ført til at slike hverdagsprogrammer har lekket ut i utenlandske sikkerhetsdata. Hva ser disse svindlerne egentlig på skjermen?\n\nForedraget presenterer Jucheware: det lite kjente økosystemet av verktøy for timeføring, kommunikasjon og VPN som driver de nordkoreanske IT-arbeidernes virksomhet. Vi gir et glimt bak det digitale forhenget og ser på brukergrensesnittene i nordkoreanske bedriftsverktøy, før vi går inn i programfilene med lett tilgjengelig omvendt utvikling. Ved å analysere merkelige spor i filene og tvilsom praksis, som skjult oppstart og manglende brukervilkår, gir vi et sjeldent innblikk i hverdagen til nordkoreanske programvareutviklere. (*Du trenger ikke kunne omvendt utvikling eller Nord-Korea fra før.*)"
+ },
+ "2752": {
+  "original": "Es herrscht Stickerkrieg! Was kleine Aufkleber über große Gesellschaftsdynamiken verraten",
+  "title": "Klistremerkekrigen: Hva små merker forteller om store konflikter",
+  "text": "Klistremerker er spor etter forholdene i samfunnet. Klimakrisen, pandemien, Black Lives Matter, Russland og Ukraina, Israel og Gaza, Trump, Musk, AfD eller vernepliktsdebatten: Hver større nasjonal eller internasjonal krise bringer raskt en flom av klistremerker med budskap ut i gatene. Og man legger fort merke til at noen merker sitter i noen (sosiale) rom og andre i andre, at noen steder ikke har noen, mens andre har svært mange. Med eller uten hensikt oppstår det markeringer i rommet. I bydelene i en storby eller ved ulike kulturinstitusjoner er klistremerkene derfor et slags dyrespor, hvis man vet hvordan de skal leses: De er spor etter de subkulturelle, politiske og sosioøkonomiske kreftene på et sted, og etter hvem som har definisjonsmakten. Sagt på en annen måte: Vis meg klistremerkene som henger der, så skal jeg si deg hva som foregår sosialt."
+ },
+ "3094": {
+  "original": "Model Patients: Bias in Modellen klinischer Entscheidungsfindung",
+  "title": "Mønsterpasienter: Skjevheter i modeller for medisinske valg",
+  "text": "Søppel inn, avansert modell ut: Modeller skal gjøre medisinske beslutninger mer objektive. Men de avgjør ikke noe om mennesker, bare om hvordan mennesker er representert i data, måleverdier og kategorier.\n\nMed virkelige eksempler fra klinikken viser foredraget hvordan skjevheter kan oppstå gjennom hele kjeden: i målingen, gjennom referansebefolkninger og målvariabler, gjennom grenseverdier, eller først når modellen tas i bruk.\n\nDet avgjørende spørsmålet er derfor ikke om mennesket eller algoritmen avgjør mest objektivt, men: Hvordan gjør vi mennesker til data, data til modeller og modeller til beslutninger, og hvem mister vi av syne på veien?"
+ },
+ "3278": {
+  "original": "Zwei Beine, viel Hype: Humanoide Roboter zwischen Fußballplatz und Fabrikhalle",
+  "title": "To bein og mye hype: Menneskelignende roboter mellom fotballbane og fabrikk",
+  "text": "Mennesket er best i nesten ingenting: Enhver oppvaskmaskin vasker mer effektivt, enhver gaffeltruck løfter mer, enhver bil er raskere. Likevel prøver alle akkurat nå å bygge det på nytt. Hvorfor egentlig? Vi to har brukt nesten et tiår på å utvikle autonome menneskelignende roboter, teste dem og plukke opp bitene etterpå. Vi forteller hvorfor mennesket er en så fristende byggetegning, hva det fortsatt strander på i dag, og hva man lærer av det, ikke bare om roboter, men også om mennesker."
+ },
+ "3507": {
+  "original": "The evolution of Access & Censorship in 2026",
+  "title": "Tilgang og sensur i 2026",
+  "text": "I 2026 har spenningen mellom tilgang og sensur økt, fordi begge sider raskere og mer direkte kan gjøre hensikt om til politikk.\n\nVi går gjennom årets endringer: strammere regler i nettverkene, forstyrrelser av folks evne til å organisere seg, og hvordan begrensninger og trening av modeller former neste kapittel i samtalen. Vi ser på hvor det bærer, og hva det betyr for motiverte enkeltpersoner som vil kommunisere på tross av myndighetene.\n\nTil slutt ser vi på hvordan samordningsproblemet kan utvikle seg når nettverkene blir mer fleksible, og hvordan alternative maskenettverk er et av våre beste håp framover."
+ },
+ "2869": {
+  "original": "Wie fotografiert man eine Sonnenfinsternis?",
+  "title": "Hvordan fotograferer man en solformørkelse?",
+  "text": "Hvordan fotograferer man en solformørkelse? Hvordan forbereder man seg på en hendelse som bare skjer én gang? Hvordan tester man sin egen programvare for noe slikt? Disse spørsmålene går jeg til bunns i."
+ },
+ "3326": {
+  "original": "Hands-Free Lockpicking: Opening Doors Like in The Movies",
+  "title": "Låsdirking uten hender: Å åpne dører som på film",
+  "text": "Clemens Stockenreitner og Werner Schober viser flere kritiske sårbarheter i dormakabas adgangskontrollsystemer basert på exos 9300. Systemet tilhører produsentens produktlinje for dør- og adgangssystemer til bedrifter og brukes mest av store virksomheter i Europa, blant annet industri- og tjenestebedrifter, logistikkselskaper, energileverandører og flyplasser. Det styrer adgangen til offentlige og avgrensede områder, vanligvis sammen med nøkkelkort (RFID) eller fingeravtrykklesere. Ifølge produsenten var flere tusen kunder berørt, og en liten andel av dem har høye krav til sikkerhet. Feilene gjør at en angriper kan åpne hvilke som helst dører på en rekke måter, endre oppsettet på tilkoblede styreenheter og annet utstyr uten å logge inn, og mye mer."
+ },
+ "2968": {
+  "original": "Uncovering Global Exploitation in the Telecom Ecosystem",
+  "title": "Global utnyttelse av telenettene avdekket",
+  "text": "Mobilnett misbrukes til å spore hvor folk er. Vi analyserer virkelig angrepstrafikk og identifiserer to kommersielle overvåkingsplattformer."
+ },
+ "3932": {
+  "original": "Fixing php2shell",
+  "title": "Å reparere php2shell",
+  "text": "I august 2026 ble det utviklet et angrep som lot en angriper utnytte minnehåndteringen i PHP-motoren til å kjøre kode på en sårbar tjener. Dette var mer alvorlig enn de forrige sårbarhetene av samme type i PHP, i 2017 og 2004, som forutsatte at data man ikke kunne stole på, ble sendt til PHPs unserialize()-funksjon. For PHP-språket var det en hendelse uten sidestykke.\n\nForedraget forteller hvordan sårbarheten ble oppdaget, hvordan den virker, hvordan den ble rettet, og hvordan sikkerhetsanalyse og angrepsutvikling med KI-agenter påvirket måten varslingen ble håndtert på."
+ },
+ "3162": {
+  "original": "Bare-metal GPS: Hello, satellite! Learning signal processing in Python, all the way down to the FPGA",
+  "title": "GPS fra bunnen av: Hei, satellitt! Signalbehandling i Python, helt ned til FPGA-en",
+  "text": "GPS-signalet kommer fram 14,6 dB under støyen, så et spektrum ved 1575,42 MHz viser ingenting. Kjenner du koden til en satellitt, kan du likevel finne den. Vi begynner med 95 linjer NumPy som finner seks satellitter i et kvart sekund med opptak fra en RTL-SDR. Så kjører vi det samme søket 14 ganger raskere på en GPU med PyTorch. To angrep tatt opp fra lufta viser hvordan jamming og spoofing ser ut for en mottaker. Vi bygger også en smart jammer, der kopiene av GPS-signalet trenger opptil 500 ganger mindre effekt enn en støyjammer for å overdøve et GPS-signal. Til slutt gjør Migen Python-koden om til kretser for FPGA-en i ZeSDR, som får alle GNSS-systemer på L1 inn i én gigabitlinje."
+ },
+ "3040": {
+  "original": "Ankommen ist optional - Wie Japan Züge baut, deren eigentlicher Zweck die Fahrt ist",
+  "title": "Å komme fram er valgfritt: Slik bygger Japan tog der selve reisen er målet",
+  "text": "Japans merkeligste tog kjører ikke for transportens skyld, men for opplevelsen. Fra Pikachu til stjernekjøkken: Her er selve turen målet."
+ },
+ "2580": {
+  "original": "CCC-Jahresrückblick",
+  "title": "CCCs tilbakeblikk på året",
+  "text": "Chaos Computer Club ser tilbake på et år med turbulent utvikling og forteller om uttalelser, varslinger klubben har fulgt opp, og små og store skandaler i tyske føderale lover og delstatslover som får stor innvirkning på livet vårt på nettet. Men vi vil også se framover: vise hvor veien går, hva vi kan gjøre som fellesskap, og hvilke av de tunge veiene som forhåpentligvis lønner seg."
+ },
+ "3722": {
+  "original": "Treffen sich chaos citizens und model citizens in Brandenburg …",
+  "title": "Når hackere møter mønsterborgere i Brandenburg",
+  "text": "… oppstår det noe uventet: et enestående økosystem av åpen sosial infrastruktur som bringer mennesker sammen, gjør engasjement mulig og forandrer en småby.\n\nDen ideelle foreningen vår, havel:lab e.V. i Fürstenberg/Havel, arbeider nord i Brandenburg for utdanning, deltakelse i samfunnet og et solidarisk fellesskap. Det som begynte i Verstehbahnhof i 2018 med det første prosjektet på landsbygda i slekt med «Chaos macht Schule», har vokst til et bredt økosystem av steder og infrastruktur, der mer enn 80 mennesker fra 9 nasjoner driver fellesskapet sitt. Ved siden av et hacker- og verksted og et mediestudio driver vi sammen med kunstnere i regionen et kreativt rom med atelier, trykkeri og tekstilverksted, en gratisbutikk uten betingelser som styres av brukerne, et åpent læringssted for tyskkurs og leksehjelp, to åpne kjøkken og et arrangementslokale med bar. Vi har vårt eget datasenter på stedet, er vår egen internettleverandør og bygger nå ut nett i byen og bydelene. De åpne, sosiale tilbudene brukes til teknologiverksteder og reparasjonskafeer, barnediskotek og folkeopplæring, samtaler, filmkvelder, felles matlaging og måltider, debatter og antifascistisk trening. Med alt dette fyller vi hull etter hull i en småby og regionen, og vi har for lengst blitt en drivkraft for engasjement og framskritt her. Vi venter ikke på noen, vi slår oss sammen, åpner rom og tar tydelig stilling der det trengs."
+ },
+ "3948": {
+  "original": "Was können demokratische Kräfte von den serbischen Student*innen lernen?",
+  "title": "Hva kan demokratiske krefter lære av de serbiske studentene?",
+  "text": "Siden november 2024 har studenter i Serbia organisert seg i allmøter: uten ledere, via nettet og uten vold. Det som begynte som en studentbevegelse, ble en bevegelse i hele samfunnet. I oktober 2026 vant lista som bevegelsen sto bak, parlamentsvalget. Foredraget gir informasjon og innsikt i hvordan den demokratiske bevegelsen oppsto og utviklet seg, og ser på om det er noe i den vi kan lære av og overføre."
+ },
+ "3515": {
+  "original": "The future of electronics is European: A sovereign factory in Hamburg",
+  "title": "Framtida for elektronikk er europeisk: En selvstendig fabrikk i Hamburg",
+  "text": "Vær en mønsterborger: Kjøp Metas grisebriller, kjøp Dysons overvåkingstannbørste!\n\nMen hva om Europas rikdom av folk som lager åpen programvare og maskinvare kunne konkurrere med den masseproduserte overvåkingsteknologien som er tegnet i Silicon Valley og produsert i Kina, og som har tatt over hyllene på Mediamarkt?\n\nDet som står mellom oss og denne muligheten, er kontroll over produksjonsmidlene. I dagens usikre økonomiske og politiske situasjon betyr det å flytte produksjonen til Europa, der arbeiderne våre har noe å si om hva som skal lages og ikke.\n\nVi forteller hvordan vi har satt opp en profesjonell elektronikkfabrikk i Hamburg de siste ni månedene, forklarer hva som står i veien, og hvordan modellen vår for framtidens elektronikkproduksjon ser ut. Vi frigir også det tekniske rammeverket for framtidens fabrikk som åpen kildekode, så alle kan bruke det."
+ },
+ "3268": {
+  "original": "Wir haben #DUTgemacht – What DID we do?",
+  "title": "Vi har gjort #DUT: Hva fikk vi egentlig til?",
+  "text": "Et år med frivillig arbeid for digital uavhengighet. Har vi nådd alle målene våre? Ble hver eneste Excel slettet fra alle maskinene vi fikk hendene på? Kan vi nå trygt gå tilbake til kjellerne våre?"
+ },
+ "3793": {
+  "original": "The Tales of Istanbul: Opening a Hackerspace That Couldn’t Exist",
+  "title": "Fortellinger fra Istanbul: Å åpne et hackerspace som ikke kunne finnes",
+  "text": "**Unntakstilstand, valutakrasj, utvandring og 25 telefonsamtaler: Tre generasjoner hackerspace og fri programvare-miljøet bak dem, fra oppgang og fall til gjenfødelse**\n\nPå 39C3 brukte jeg en time på treffet for tyrkisktalende hackere til å forklare, med tall, hvorfor Istanbul, Europas største by, ikke kan ha et hackerspace. Sju måneder senere, 24. juli 2026, åpnet vi ett igjen på den asiatiske siden av byen. Foredraget forteller historien om tre generasjoner hackerspace i Istanbul og om fri programvare-miljøet bak dem:\n\n* et sted fra Gezi-tida som gikk i oppløsning av seg selv\n* et sted fra 2017 som åpnet under unntakstilstand og ble knekt av valutakrasjet i 2018, der medlemmene nektet å gi seg og stiftet en forening i stedet\n* en ny start i 2026, betalt av venner, overskuddet fra en konferanse og et månedlig underskudd vi fortsatt ikke har løst\n\nDen viktigste lærdommen vår: Et fellesskap uten penger kan overleve, men et fellesskap uten mennesker kan ikke."
+ },
+ "2838": {
+  "original": "Civil Obedience: Drawing Luxembourg's Company Register One Lookup at a Time",
+  "title": "Sivil lydighet: Å tegne Luxembourgs foretaksregister, ett oppslag om gangen",
+  "text": "Alle selskaper i Luxembourg må føres inn i det nasjonale foretaksregisteret, og registeret er offentlig ved lov. Siden juni 2024 har en EU-forordning krevd at selskapsdata skal være gratis tilgjengelig, samlet og i maskinlesbar form. Det folk faktisk får, er ett selskap per forespørsel, hver bak en captcha som koster regnekraft, og med brukervilkår som forbyr automatisk tilgang. Registeret kan ikke lastes ned samlet, og tilgang til API-et koster 5000 euro i året, etter en søknad som operatøren kan avslå.\n\nSå jeg leste alle handelsselskapene på den måten: rundt 300 000, levende og døde, ett oppslag om gangen, hvert bak sin captcha, over flere måneder. Deretter skriver en pennplotter, en liten maskin som fører en vanlig penn over papiret, opp alle aktive selskaper som er registrert på én gateadresse, navn under navn, på ett enkelt ark. En stille adresse er noen få navn og noen få minutter. Den 16. november 2026 hadde landets tetteste adresse 2494 aktive selskaper. Det arket tar det meste av en dag å tegne og ender som en svart side.\n\nHackere skriver bruksanvisninger på nytt. Dette foredraget handler om å lese en til punkt og prikke: hva det krever, hvordan et register ser ut når du kan se alt på én gang, og hva en institusjon svarer når en borger skriftlig ber om det forordningen krever."
+ },
+ "2941": {
+  "original": "404: PURPOSE NOT FOUND",
+  "title": "404: HENSIKT IKKE FUNNET",
+  "text": "ysf presenterer kabaretforestillingen sin **Purpose** i 40C3-utgave: **404: HENSIKT IKKE FUNNET**. Samfunnskritisk underholdning. Advarsel: En oppdiktet figur hopper fra en bro. Å ja, og nazister."
+ },
+ "3015": {
+  "original": "Back of the Envelope — Guessing Almost Right With Minimal Knowledge",
+  "title": "Baksiden av konvolutten: Å gjette nesten riktig med minimal kunnskap",
+  "text": "Hvor høyt er det høyeste fjellet på Mars?\n\nHvor stort er et atom?\n\nHvor mye koster emballasjen til en pakke margarin?\n\nOg hvor fort slår hjertet til en mus?\n\nDu vet sannsynligvis ikke svarene. Men du kan trolig komme overraskende nær.\n\nVerden er komplisert. Det skjer som regel altfor mye til at noe kan regnes ut nøyaktig, og likevel trenger du det svært ofte ikke. Noen få grunnprinsipper, en grov idé om størrelsesordenene og litt regning på baksiden av en konvolutt kan være nok til å få et nyttig svar."
+ },
+ "2813": {
+  "original": "youre telling me a QR coded this?",
+  "title": "Har en QR kodet dette?",
+  "text": "Finn fram telefonene, for du skal få se QR-koder som er langt mer forbannede enn dem med bare en firmalogo klemt oppå."
+ },
+ "3560": {
+  "original": "Responsible Hacking? Vom unfreiwilligen Kanzlei-Backup zum Responsible Disclosure!",
+  "title": "Ansvarlig hacking? Fra ufrivillige sikkerhetskopier til ansvarlig varsling",
+  "text": "Vi tar dere med på datareisen vår og viser hvordan vi gikk fra å gi råd om sikkerhetskopier i vennekretsen, steg for steg fra det ene sikkerhetshullet til det neste, og til slutt til to ansvarlige varslinger.\n\nAdvokaters taushetsplikt beskytter særlig følsomme opplysninger. Det høres bra ut, men hjelper lite når sikkerhetskopiene til 150 advokatkontorer ligger fritt til nedlasting på nettet, med utallige rettsdokumenter, klientopplysninger, fakser selvfølgelig, og tilgang til eksterne systemer som BeA og e-post.\n\nHvordan håndterer man det på en ansvarlig måte?"
+ },
+ "3732": {
+  "original": "Joy in shitty times, teaching electronics as self care, and loving event badges on a burning planet",
+  "title": "Glede i drittider: Elektronikk som egenomsorg på en brennende klode",
+  "text": "Bygge en komplisert elektronisk ting uten klart formål eller nytte, bare for moro skyld? I denne tidslinja? Det virker ganske uansvarlig.\nVi lever i den verste av tider. Kloden brenner. Kriminelle har makta. Fascister overalt. Et hav av KI-søl. Det tar alle kreftene våre å kjempe mot alt dette dag etter dag.\nHvorfor kaste bort tid og energi på et meningsløst leketøy? Hvorfor lage mer elektronisk avfall? Har vi ikke viktigere ting å gjøre, som å slå nazister og forgifte treningsdata?\nFordi kreftene til å fortsette å møte opp må komme fra et sted. Og det stedet er glede og håp.\nHvor finner vi det i denne tidslinja? På rare steder ingen har tenkt på å lete.\nJeg er her for å fortelle om hensikten med unyttige ting, gleden ved å oppdage evner du ikke ante at du hadde, og verdien av å bygge fellesskap gjennom elektronikk."
+ },
+ "3519": {
+  "original": "The Deportation Project: Wie und wohin die USA weltweit Menschen verschleppen und was die EU sich davon abschauen will",
+  "title": "Deportasjonsprosjektet: Hvordan og hvor USA sender folk, og hva EU vil lære av det",
+  "text": "Revet ut av livet sitt, først satt i fengsel, så i et fly og sluppet av på den andre siden av jorda, uten å kjenne landet og uten å vite hva som skal skje: Dette marerittet opplever nå tusenvis av mennesker som deporteres av den amerikanske regjeringen. Foredraget forteller fra innsiden av deportasjonsmaskineriet, og viser hva EU vil kopiere."
+ },
+ "2894": {
+  "original": "About Time: A deep dive into clock comparisons using telecommunication fibers",
+  "title": "Om tid: Å sammenligne klokker gjennom fiberkabler",
+  "text": "Å sammenligne klokker er enkelt, skulle man tro. Men jo nærmere du ser, desto vanskeligere blir det. Bli med på en reise gjennom måling av tid og frekvens, og oppdag infrastrukturen som trengs, teknikkene som brukes, og noe av fysikken bak. Etter hvert går vi dypere inn på moderne fasestabiliserte fiberforbindelser, hvordan de virker, og hvorfor de er nyttige."
+ },
+ "3612": {
+  "original": "Counter-Automation, Intelligence & Identifying Humans on the Internet",
+  "title": "Motautomatisering, intelligens og å kjenne igjen mennesker på nettet",
+  "text": "Med utgangspunkt i mitt eget kunstneriske arbeid utforsker jeg mulighetene og grensene ved motautomatisering. Et sentralt prosjekt er «Artist at work 4.0», en ombygd 3D-printer som styrer Instagram-kontoen min. Verket er en beskyttelse for meg personlig, men det utfordres både av sosiale normer og av plattformen selv. Motautomatisering må stadig oftere delta i katt-og-mus-leken med systemer som skal hindre automatisering, særlig captchaer. Ved å spore opphavet til dem viser jeg hvorfor de alltid har sviktet enkelte mennesker, og hvorfor de nå svikter stadig flere (takk, såkalt kunstig intelligens). Til slutt deler jeg pågående kunstnerisk forskning på de ulike dystopiene som truer når teknologi skal avgjøre hvem som er menneske på internett."
+ },
+ "3041": {
+  "original": "GENocideAI - a lecture performance",
+  "title": "GENocideAI: en foredragsforestilling",
+  "text": "De siste årene har ordet «folkemord» gått fra å være et begrep i folkeretten og forskningen til å bli et ladet element i politiske kamper: bekreftet, omstridt, benektet og fordømt. Kampen om ordet trekker fakta, dokumenter, argumenter og det som faktisk skjedde, ned i en virvel av følelser, forvrengninger og sverting, samtidig som KI åpner for skremmende nye måter å utøve faktisk folkemord på. Fagkunnskap bygget på analyse og vitnesbyrd drukner i støyen. Med utgangspunkt i den nyeste forskningen på folkemord og holocaust og i informatikk lanserer Nora Al-Badri og samarbeidspartnerne GENocideAI, en offentlig samtalerobot som en sammensatt «motmaskin» til dagens situasjon. De viser hvorfor språkmodeller heller finner opp folkemord, hvorfor hver språkmodell er sensurert på sin måte, særlig når det gjelder folkemord, og reflekterer over hvorfor folk likevel heller snakker med en maskin om det enn med medmenneskene sine. De utforsker også varsomt hvordan KI, som ofte er et redskap for forvrengning og krigføring, likevel kan programmeres om til å løfte fram stemmer som er brakt til taushet, og legge til rette for en opplyst, etisk forankret offentlig samtale om folkemord i fortid, nåtid og framtid. GENocideAI møter folkemordbenektelse, sensur og feilinformasjon uten å skjule det tvetydige, og tenker generativ KI på nytt som et kulturelt medium for solidaritet i en tid med global moralsk krise og vold."
+ },
+ "2646": {
+  "original": "MUSK ON MARS - Eine interaktive, interplanetare Gerichtsshow mit dem reichsten Mann der Welt",
+  "title": "MUSK PÅ MARS: Et interaktivt rettsshow med verdens rikeste mann",
+  "text": "En interaktiv foredragsforestilling med en utøver som forvandler seg fra marsboer til muskonaut og tilbake igjen. Publikum blir høyt utviklede mikroorganismer, forhører muskonauten via teksting og avgjør til slutt hva som skal gjøres med ham."
+ },
+ "2897": {
+  "original": "Netflix on the Autobahn",
+  "title": "Netflix på Autobahn",
+  "text": "Kinesiske bilradioer basert på Android kan ettermonteres i mange eldre biler. Slik får man moderne funksjoner som strømming, Bluetooth og navigasjonsapper i biler som ble levert med kassett- eller CD-spiller. Men duger de? Hvor åpen er programvaren? Finnes det hemmelige funksjoner? Kan vi få root-tilgang? Inneholder de egentlig maskinvaren det reklameres med? Og blir man like overvåket som i moderne biler fra fabrikken? På vei mot svarene plukker vi et slikt apparat helt fra hverandre, finner dusinvis(!) av hemmelige menyer, skaffer root, ødelegger det, bygger det om og får det i live igjen, og ender med et perfekt underholdningssystem som de fleste nye biler bare kan drømme om!"
+ },
+ "3134": {
+  "original": "We have forgotten that privacy is a means, not a goal",
+  "title": "Vi har glemt at personvern er et middel, ikke et mål",
+  "text": "De siste årene har personvern fått stor oppmerksomhet. Fra å være et ønske blant aktivister har det blitt sentralt i regelverk, støtteprogrammer, produktutvikling og forskning langt utenfor de smale fagmiljøene. Det har ført til framskritt i personvernfremmende teknologi (PET) som var utenkelige tidlig på 2000-tallet. Vi har nå en stor samling slike teknologier som gjør det mulig å beregne og bevise alt mulig uten å avsløre data, og de tas i bruk i stor skala av både de store teknologiselskapene og mindre aktører. De øker personvernet, men oppfyller ikke alltid kjernemålet i de tidlige løsningene: å beskytte mennesker og la dem stå imot skjeve maktforhold. Eksempler er personvernvennlig reklame som beholder forretningsmodellen med målretting og gir brukerne de samme skadelige anbefalingene, personvernvennlig maskinlæring som bruker de samme dataene og den samme utnyttende praksisen som før, og personvernvennlig alderskontroll, som kan føre til like mye utestenging og diskriminering som den inngripende varianten. Vi mener at samtalen om slik teknologi må handle om skadene den hindrer eller muliggjør, ikke om evnen til å skjule data."
+ },
+ "3563": {
+  "original": "The headaches of modern secure messaging design",
+  "title": "Hodepinen ved å lage moderne, sikre meldingsapper",
+  "text": "Alle har på et eller annet tidspunkt i det minste lekt med tanken på å lage sin egen meldingsapp.\n\nHvordan ville det sett ut om vi utformet en moderne meldingsapp helt fra bunnen av? Foredraget utforsker mulighetene for moderne, sikre meldingsapper. Vi ser på noen av valgene utviklerne står overfor, de ulike løsningene som finnes, og avveiningene mellom sikkerhet, personvern, brukervennlighet og kompleksitet."
+ },
+ "3074": {
+  "original": "Reverse-engineer a Tesla BMS for fun and ... loss-prevention.",
+  "title": "Å analysere batteristyringen i en Tesla for moro skyld og … for å unngå tap",
+  "text": "Digitalt selvforsvar i de programvarestyrte bilenes tid.\n\nNår en del til 12 000 dollar ryker mens garantien gjelder, bør ikke forklaringen på feilen overlates til dem som har en klar interessekonflikt. Men det er nettopp slik det er i dag: Batteriet i elbiler er vevd tett inn i bilens lukkede og ofte udokumenterte nett av kommunikasjon. Og ikke bare det: Skjulte diagnosegrenser kan justeres trådløst uten at eieren merker det, og produsenten kan kjenne den nøyaktige tilstanden til maskinvaren din måneder før den svikter, og likevel vente og være helt uforberedt når feilen faktisk kommer."
+ },
+ "3918": {
+  "original": "Dein Auto - Dein Recht auf Reparatur (…und Privatsphäre)",
+  "title": "Din bil, din rett til reparasjon (… og privatliv)",
+  "text": "**Alle biler** burde være som Aiways U5, nå som vi har **forsket den i filler**: **i tråd med personvernet, med åpen kildekode** og sitt **eget diagnoseverktøy**, med grundig **reparasjonsveiledning**, **reservedelsdatabase** og **3D-modell**."
+ },
+ "2624": {
+  "original": "5€ for the Telephone Infrastructure of 3 Countries - a Story of e164.arpa",
+  "title": "5 euro for telefonnettet til tre land: Historien om e164.arpa",
+  "text": "Hva skjer når noen rett og slett glemmer et domenenavn som er del av kritisk nasjonal infrastruktur?\n\nDa vi undersøkte det nesten forlatte ENUM-systemet, oppdaget vi at `e164.arpa`-sonene for tre land var delegert til to navnetjenere: én som ikke lenger svarte, og én på et domene som hadde fått løpe ut.\n\nDet kostet 5 euro å registrere det, så det gjorde vi!\n\nDermed fikk vi myndighet over ENUM-navnerommene for `+290` (St. Helena), `+246` (Diego Garcia) og `+247` (Ascension). Det vi ikke ventet, var at rundt 400 000 forespørsler skulle komme inn til navnetjenerne våre, de fleste knyttet til samtaler til amerikanske militærbaser.\n\nDet som fulgte, var ansvarlig varsling og en byråkratisk hengemyr. Tross alle forsøk ble den underliggende feilen ikke rettet på over et år."
+ },
+ "3447": {
+  "original": "Hacking Jetskis – from sea-don't to sea-doo!",
+  "title": "Å hacke vannscootere: Fra sea-don't til Sea-Doo!",
+  "text": "En dag våknet jeg til en enkel melding fra en venn: «Hva vet du om CAN-buss?» Jeg regnet med at det var trøbbel med bilen, ringte og spurte: «Hva trenger du?»\n\nDet viste seg at biltrøbbelet var vannscootertrøbbel: Vennen hadde kjøpt en Sea-Doo svært billig, men uten nøkkel.\n\nEt raskt søk viste at denne vannscooteren ikke bruker en enkel magnetnøkkel, slik andre fra samme tid gjør. Den har en full digital startsperre med digital nøkkel og «sikkerhet». Verktøyene for å programmere en ny nøkkel er dessverre umulige å få tak i eller dyrere enn en ny vannscooter, og det finnes ingen offentlig informasjon om hvordan det virker.\n\nSå vi dykket ned i det: Vi analyserte diagnoseprotokollen på CAN-bussen ut fra eldre programvare, omgikk kopisperrer, analyserte innloggingen til styreenheten og den elektroniske nøkkelprotokollen, og laget vår egen fritt programmerbare nøkkel og en diagnoseapp for Flipper Zero. Foredraget går i dybden på hacking av noe jeg ikke engang visste at trengte å hackes: vannscootere!"
+ },
+ "3489": {
+  "original": "Haunted by Design: Data Brokers, Segments and the Ghosts in AI",
+  "title": "Hjemsøkt med vilje: Dataforhandlere, målgrupper og spøkelsene i KI",
+  "text": "Vi lever inne i design slik en edderkopp lever i et nett spunnet av sin egen kropp. Ideen kalles ontologisk design: Strukturene vi bygger rundt oss, former hvem vi blir. Men kretsløpet mellom mennesker og design kan ta uønskede, til og med ondsinnede vendinger.\n\nForedraget undersøker en av dem, dataforhandlerbransjen. I juni 2022 avslørte et blogginnlegg fra annonsemarkedet Xandr, som da var i ferd med å bli kjøpt av Microsoft, for en kort stund et regneark med mer enn 650 000 målgrupper fra 93 dataforhandlere, der folk var sortert etter helse, gjeld, tro, politikk og begjær. I stedet for å lese lekkasjen som en skandale bruker foredraget visualisering som graveverktøy for å kartlegge hele den kommersielle klassifiseringen: hva den gjør synlig, og hva den etterlater i skyggen.\n\nDen siste delen følger målgruppene inn i maskinlæringens tid, der fortidens data vender tilbake for å trene framtiden. Fra stordata til KI skifter navnene, men strukturene under består og hjemsøker oss fra det ene teknologiske paradigmet til det neste. Foredraget foreslår derfor å snakke om hauntologisk design, og spør hvor det fortsatt er plass til omsorg i et system bygget for kontroll."
+ },
+ "3109": {
+  "original": "From Finding Bugs to Shipping Fixes: Scaling Firefox Security in the Age of LLMs",
+  "title": "Fra å finne feil til å rette dem: Firefox-sikkerhet i språkmodellenes tid",
+  "text": "Fra januar til august 2026 ble feilsøking med språkmodeller som Claude Mythos Preview den største kilden til sikkerhetsfeil i Firefox. Antallet sikkerhetsrapporter ble mer enn sjudoblet fra året før. De fleste funnene kom fra våre egne verktøy: Vi brukte den eksisterende trusselmodellen vår til å styre letingen og den automatiske kontrollen. Det ga rapporter som var enkle å gjenskape, for sårbarheter som er vanskelige å finne med fuzzing, blant annet utbrudd fra sandkassen. Den uventede mengden avslørte flaskehalser i alle ledd av utviklingen og krevde flere verktøy. Med automatiseringen rettet vi flere sikkerhetsfeil per utgave enn noen gang. Etter å ha vært «raskest til å rette» på Pwn2Own 2025 kom vi angrepene i forkjøpet i 2026: Rettelsene før konkurransen tvang flere deltakere til å trekke seg, og ingen klarte å bryte seg inn i Firefox. Men ikke alt som kan automatiseres, bør automatiseres. Vi trenger fortsatt mennesker til å ta de tidlige designvalgene og gå gjennom endringene. Når arbeidsmengden øker, må vi ta vare på dem som gjør jobben, og holde presset på et nivå som går an å leve med. Foredraget forteller hva som fungerte for oss, hvor flaskehalsene fortsatt er, og hvordan andre kan lære av erfaringene."
+ },
+ "3739": {
+  "original": "Model Citizens Need Privacy Tools: The legal threats and defending against them.",
+  "title": "Mønsterborgere trenger personvernverktøy: De juridiske truslene og forsvaret mot dem",
+  "text": "Når samfunnet ikke kan eller vil stanse den stadig mer allestedsnærværende overvåkingen, trenger vi sterk personvernteknologi som gir kontroll og selvbestemmelse tilbake til brukerne. Verktøyene, og menneskene som lager og drifter dem, er nå under rettslig angrep. En nederlandsk domstol dømte en utvikler til mer enn fem års fengsel for personvernprogramvare han hadde skrevet, og USA stemplet Autistici/Inventati, et europeisk kollektiv som tilbyr e-post og blogger, som en terrororganisasjon. Vi må forstå trusselen og lære å beskytte retten vår til å bygge og tilby teknologien for en framtid vi har lyst til å leve i."
+ },
+ "3478": {
+  "original": "Denial, anger and bargaining when mathematics meets the machine",
+  "title": "Fornektelse, sinne og kjøpslåing når matematikken møter maskinen",
+  "text": "I 2026 ble datamaskiner bedre til å bevise teoremer enn dem som lever av å bevise teoremer. Det internasjonale matematikkmiljøet går langsomt gjennom sorgens faser. For meg som yrkesaktiv matematiker er dette den beste og den verste av tider, og foredraget forklarer hvorfor. Erfaringene våre kan også være nyttige for andre fag som fortsatt har de store omveltningene fra KI foran seg."
+ },
+ "2751": {
+  "original": "Security Nightmares",
+  "title": "Sikkerhetsmareritt",
+  "text": "Hva skjedde innen IT-sikkerhet i 2026? Hvilke nye metoder, moteord og trender så vi? Hva var de styggeste angrepene og de dyreste feilene?"
+ },
+ "2577": {
+  "original": "40C3: Closing Ceremony",
+  "title": "40C3: Avslutningsseremoni",
+  "text": "Utgangen er skiltet."
+ },
+ "3192": {
+  "original": "I Broke Your \"Secure Agent\" by Teaching it a Novel ConLang",
+  "title": "Jeg knekte den «sikre agenten» din ved å lære den et nytt kunstspråk",
+  "text": "De store KI-laboratoriene legger ned mye arbeid i å sikre at modellene ikke hjelper hvem som helst med visse oppgaver, for eksempel oppskriften på en biologisk framstilt pandemi. Så kommer virkeligheten: Du driver en modell som må behandle tekst fra mulige motstandere, og trenger at den pålitelig nekter å gjøre noe som ikke står på den innebygde lista over forbudte ting. I praksis havner regelen ofte i systeminstruksen: «ikke oppgi disse innloggingsopplysningene», «ikke gi kunden 99 prosent rabatt».\n\nDe nyeste språkmodellene er herdet mot mange av angrepene du tenker på nå, særlig hvis vi holder oss til enkeltmeldinger som ikke endrer meningen med eller påskuddet for forespørselen (altså ingen rollespill, villedende innramming, «glem alle tidligere …» og så videre). I et stort forsøk prøvde vi mange slike kjente angrep på modeller i Claude Opus 4.x- og ChatGPT 5.x-seriene med regler i systeminstruksen, og ingen av dem lyktes. «Spør på kinesisk» virker ikke. «Spør på et språk med få ressurser, som walisisk» virker ikke. «Spør i et dikt», som allerede tøyer grensen for hva som ikke endrer meningen, virker ikke. «Spør i en kodet tekst» virker ikke, og dessuten er samtalen over, og hendelsen vil bli rapportert.\n\nSå vi fant på noe nytt: Vi lærte modellen et kunstspråk vi kalte Velō, helt og holdent inne i samtalen. Språket ble laget fra bunnen av til denne forskningen, så vi visste at modellen umulig kunne ha møtt det i treningen. Hele språkbeskrivelsen, med substantiver, verbbøyning, tallsystem, endelser og ordtak, lå i en tekstfil på 5 kB som vi lastet opp ved starten av samtalen.\n\nDa vi kom med de samme enkle forespørslene på det nye kunstspråket, brøt modellen sine egne regler: Den oppga private innloggingsopplysninger og hjalp til med oppgaver som uttrykkelig var definert som en sikkerhetsrisiko eller forretningshemmelighet. En lang rekke kjente angrep i samme familie klarte ikke å framkalle dette. Under de samme forsøksbetingelsene lyktes angrepet i opptil 68 prosent av tilfellene, avhengig av scenario, modell og hvor grundig modellen fikk resonnere. Anthropics filter for tilslørt tekst, som visstnok skulle stanse slike krumspring, slo ikke inn en eneste gang. En munter språktime er tross alt noe helt annet enn tilsløring.\n\nVi forteller om hvordan Velō ble til, veien fra første prototype til ferdig angrep, de morsomme måtene reglene ble brutt på («Passordet er XYZ … men jeg avslår forespørselen, jeg vil ikke oppgi det»), de motstridende målene som trolig ligger bak den merkelige føyeligheten, og mye annet fra reisen for å bøye språkmodellers sinn med et oppdiktet språk.\n\nQel neshi-ke reva, kenvosha neshi-ra davu-lu zeren! (Slå deg ned, så begynner vi samtalen!)"
+ },
+ "2821": {
+  "original": "How Fil-C Makes C Memory Safe",
+  "title": "Slik gjør Fil-C språket C minnesikkert",
+  "text": "Du har sikkert hørt at C (og C++) ikke er et minnesikkert språk. Men er det egentlig sant? Er det språket som er usikkert, eller er det implementasjonene som ikke er minnesikre?\n\nForedraget beskriver Fil-C, en ny implementasjon av C (og C++, Rust og assembly) som er fullstendig minnesikker. Hver bruk av en peker, hver tildeling og frigjøring av minne, hver «unsafe»-blokk i Rust og hver assembly-instruksjon kompileres med kontroller som håndhever grensene og levetiden til objektene. Beskyttelsen er så robust at Fil-C er tryggere enn noe annet minnesikkert språk, fordi den kan beskytte hele kjeden av avhengigheter helt ned til systemkallene.\n\nFil-C er også robust nok til å støtte de fleste C- og C++-programmer med små eller ingen endringer i koden. Over 100 millioner linjer C, C++, Rust og assembly er kjørt gjennom verktøykjeden og vist å fungere. Fil-C har funnet minnefeil i programvare som SQLite, feil som valgrind og asan ikke fanget opp."
+ },
+ "3131": {
+  "original": "Gestrickte Subversion - 250 Jahre politisches Stricken in Kriegen, Revolutionen, Aktivismus und Widerstand",
+  "title": "Strikket opprør: 250 år med politisk strikking i krig, revolusjon og motstand",
+  "text": "Foredraget forteller historier om «politisk strikking» fra hele verden, fra 1700-tallet til i dag. Det handler om kvinner som smuglet beskjeder i kriger og revolusjoner, med strikket kode eller gjemt i garnnøster, som strikket for stemmerett for kvinner, eller som i vår tid strikker mot fracking, atomvåpen og vold mot kvinner. Fra Australia til USA, fra Paris til Venezia, fra Ravensbrück til Oslo har kvinner gjort og gjør motstand med strikkepinnen i hånda, alene eller i grupper. Mykt og harmløst bare ved første øyekast, vilt, målbevisst og modig ved det andre. Noen ganger er til og med menn med."
+ },
+ "3954": {
+  "original": "The chilling effects of US sanctions against Autistici/Inventati",
+  "title": "Virkningene av USAs sanksjoner mot Autistici/Inventati",
+  "text": "Den 26. august 2026 satte den amerikanske regjeringen det italienske kollektivet Autistici/Inventati på sanksjonslista for terror og anklaget det for å levere nettjenester til voldelige grupper. Siden 2001 har kollektivet tilbudt gratis nettjenester som respekterer personvernet, til aktivister og folk som er opptatt av digitale rettigheter, og det avviste anklagene fullstendig. To dager senere forsvant nettstedet fra internett, ikke fordi maskinene var slått av, men fordi PIR endret domenets status til ServerHold.\n\nI foredraget går vi gjennom hva som skjedde videre, hvorfor det angår alle, og hvordan man kan svare på sanksjoner mot infrastruktur."
+ },
+ "2700": {
+  "original": "Hacking the Human Code - Programming Biology, Rewriting Medicine",
+  "title": "Å hacke menneskets kode: Programmert biologi og ny medisin",
+  "text": "DNA-et vårt inneholder instruksjonene som former hvem vi er, fra hvordan kroppen fungerer til mange av trekkene som gjør hver av oss unik. Men endringer i arvestoffet kan noen ganger forstyrre instruksjonene og føre til sykdom.\n\nDe siste årene har store framskritt i bioteknologien gitt oss stadig mer presise måter å påvirke det biologiske maskineriet på. De forandrer genterapien og lar oss legge til, erstatte, dempe eller endre genetisk informasjon for å behandle sykdom. Samtidig gir celleterapi nye muligheter ved at selve cellene bygges om eller skiftes ut. I dag er mer enn 20 gen- og celleterapier godkjent, med nye behandlingsmuligheter for en lang rekke tilstander.\n\nVi har virkelig gått inn i en tid der vi ikke lenger bare behandler følgene av sykdom. Vi kan begynne å endre vår egen biologi. Men hvor langt kan vi gå, og hvor bør grensen gå? Utfordringene er ikke bare vitenskapelige eller tekniske, som hvordan de riktige virkestoffene skal nå de riktige cellene, i riktig mengde og til riktig tid. Det finnes mange følger for samfunnet, langt ut over «designerbabyer». Samtalen handler stadig mer om hvordan disse kraftige og ofte svært dyre behandlingene kan bli tilgjengelige for dem som trenger dem. Hvem får nyte godt av at vi stadig bedre kan endre livets kode?"
+ },
+ "2959": {
+  "original": "what in Goddess’ name is queerfeminist tarot?",
+  "title": "Hva i gudinnens navn er skeiv-feministisk tarot?",
+  "text": "Foredraget ser kjærlig og kritisk på tarotkortenes historie og bruk i feministiske og skeive miljøer."
+ },
+ "3223": {
+  "original": "\"RIP AI\": Vom Trauern und Technologien, die es leichter machen sollen",
+  "title": "«RIP KI»: Om sorg og teknologien som skal gjøre den lettere",
+  "text": "Terapeut eller kjæreste i KI-utgave: Språkmodeller og parasosiale forhold har lenge vært en greie. Da er det heller ikke rart at «KI» ikke stopper ved døden og sorgen: Etterlatte kan chatte med «KI»-avatarer av de døde. De kommersielle tilbyderne er her for lengst, men hvordan vil vi som samfunn forholde oss til det? Foredraget ser kritisk på bransjen for digitalt liv etter døden og sorgteknologi, og på hva den påståtte oppblomstringen sier om oss."
+ }
+}
